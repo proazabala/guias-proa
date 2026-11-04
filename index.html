@@ -1,0 +1,1452 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vancomicina — Guía Clínica y Algoritmos · Clínica Zabala</title>
+<style>
+/* ── RESET & BASE ── */
+
+:root{
+  --ink:#0f1923;--bg:#f0f4f8;--white:#fff;--rule:#d1dce9;
+  --bd:#0b2f52;--bl:#1a5c96;--bp:#e8f1fb;
+  --td:#0d7a6e;--tp:#e4f5f3;
+  --rd:#8b1c1c;--rp:#fdf0f0;
+  --ad:#7a4800;--ap:#fff8e8;
+  --gd:#1a6b3c;--gp:#eaf5ee;
+  --sl:#3d5166;--sp:#eef2f7;
+  --r:8px;--sh:0 2px 8px rgba(0,0,0,.09);
+  --f:'Segoe UI',system-ui,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.6;padding:0 0 48px}
+.hdr{background:linear-gradient(135deg,var(--bd) 0%,var(--bl) 100%);color:#fff;padding:28px 32px 20px}
+.hdr-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;opacity:.6;margin-bottom:6px}
+.hdr h1{font-size:28px;font-weight:800;margin-bottom:5px}
+.hdr-sub{font-size:12.5px;opacity:.78}
+.hdr-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hdr-b{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:4px 13px;font-size:11px}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:12px 32px;background:var(--bd);border-top:1px solid rgba(255,255,255,.08)}
+nav a{text-decoration:none;background:rgba(255,255,255,.11);color:#c8dff5;border-radius:20px;padding:4px 12px;font-size:11px;transition:.15s}
+nav a:hover{background:rgba(255,255,255,.24);color:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px}
+.card{background:var(--white);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:22px;overflow:hidden}
+.sh{display:flex;align-items:center;gap:10px;background:var(--bd);color:#fff;padding:10px 18px;font-size:14.5px;font-weight:700}
+.cb{padding:16px 20px}
+h3{font-size:13px;font-weight:700;color:var(--bd);margin:14px 0 6px;border-left:3px solid var(--bl);padding-left:9px}
+.al{border-left:4px solid;padding:10px 14px;border-radius:0 6px 6px 0;margin:8px 0;font-size:13px}
+.al b{display:block;margin-bottom:2px}
+.ar{border-color:var(--rd);background:var(--rp);color:var(--rd)}
+.ab{border-color:var(--bl);background:var(--bp);color:var(--bd)}
+.aa{border-color:var(--ad);background:var(--ap);color:var(--ad)}
+.ag{border-color:var(--gd);background:var(--gp);color:var(--gd)}
+.at{border-color:var(--td);background:var(--tp);color:var(--td)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+th{background:var(--bd);color:#fff;padding:8px 10px;text-align:left;font-weight:600}
+td{padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:nth-child(even) td{background:var(--sp)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+@media(max-width:640px){.g2{grid-template-columns:1fr}}
+.box{border:1.5px solid var(--rule);border-radius:6px;padding:11px 14px;font-size:12.5px;margin:6px 0}
+.bb{border-color:var(--bl);background:var(--bp)}
+.bt{border-color:var(--td);background:var(--tp)}
+ul.bul{padding-left:18px}
+ul.bul li{margin-bottom:3px}
+.fm{background:var(--bp);border:2px dashed var(--bl);border-radius:7px;padding:11px 16px;text-align:center;margin:8px 0}
+.fm span{display:block;font-size:14.5px;font-weight:700;color:var(--bd);font-family:monospace}
+.fm small{color:var(--sl);font-size:11px}
+sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
+.ref-list{font-size:11.5px;padding-left:20px;color:var(--sl)}
+.ref-list li{margin-bottom:6px;line-height:1.45}
+.footer{text-align:center;font-size:11px;color:#888;padding:18px;border-top:1px solid var(--rule)}
+
+
+/* ── ALGORITMOS (variables adicionales) ── */
+:root {
+  --sky:     #3a85c8;
+  --sky-pale:#e8f2fb;
+  --teal:    #0a7060;
+  --teal-pale:#e2f4f1;
+  --amber:   #7a4800;
+  --amber-pale:#fff6e0;
+  --green:   #1a6b3c;
+  --green-pale:#eaf5ee;
+  --slate:   #3a4f63;
+  --mist:    #eef2f7;
+  --rule:    #c8d8e8;
+  --navy:    #0b2f52;
+  --blue:    #1a5c96;
+}
+
+/* ── HEADER INSTITUCIONAL ── */
+.inst-hdr {
+  background: linear-gradient(135deg, #0b2f52 0%, #1a5c96 100%);
+  color: #fff;
+  padding: 0;
+}
+.inst-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px 16px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.inst-logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+/* El PNG tiene padding interno blanco — recortamos con overflow hidden */
+.inst-logo-img-wrap {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 180px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.inst-logo-img-wrap img {
+  /* Scale up to crop the internal white padding from the PNG */
+  width: 260px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.inst-divider {
+  width: 1px;
+  height: 44px;
+  background: rgba(255,255,255,0.3);
+}
+.inst-proa {
+  line-height: 1.2;
+}
+.inst-proa .proa-label {
+  display: block;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #fff;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.inst-proa .proa-sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  margin-top: 4px;
+}
+.inst-title {
+  text-align: right;
+  flex: 1;
+  min-width: 160px;
+}
+.inst-title h1 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 3px;
+  line-height: 1.2;
+}
+.inst-title .sub {
+  font-size: 11.5px;
+  opacity: 0.72;
+}
+.inst-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 32px 14px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.inst-pill {
+  background: rgba(255,255,255,0.13);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 10.5px;
+}
+
+/* ── MÓVIL: header apilado ── */
+@media(max-width:600px){
+  .inst-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 14px 12px 10px;
+    gap: 10px;
+  }
+  .inst-logo {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .inst-divider {
+    width: 40px;
+    height: 1px;
+  }
+  .inst-logo-img-wrap {
+    width: 160px;
+    height: 80px;
+  }
+  .inst-logo-img-wrap img {
+    width: 230px;
+  }
+  .inst-title { text-align: center; min-width: unset; }
+  .inst-title h1 { font-size: 17px; }
+  .inst-proa { text-align: center; }
+  .inst-proa .proa-label { font-size: 24px; }
+  .inst-proa .proa-sub { font-size: 10px; }
+}
+
+/* ── SECTION NAV ── */
+.sec-nav {
+  background: #0b2f52;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.sec-nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 10px 24px;
+}
+.sec-nav a {
+  text-decoration: none;
+  background: rgba(255,255,255,0.11);
+  color: #c8dff5;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 11px;
+  transition: .15s;
+}
+.sec-nav a:hover { background: rgba(255,255,255,0.24); color: #fff; }
+.sec-nav a.active { background: rgba(255,255,255,0.22); color: #fff; font-weight: 700; }
+
+/* ── MAIN NAV (guía vs algoritmos) ── */
+.main-nav {
+  display: flex;
+  background: #0f2440;
+  border-top: 2px solid rgba(255,255,255,0.05);
+}
+.main-tab {
+  flex: 1;
+  padding: 13px 20px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #a0bdd4;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: .15s;
+  font-family: var(--f);
+  letter-spacing: 0.3px;
+  -webkit-tap-highlight-color: rgba(58,133,200,0.2);
+  touch-action: manipulation;
+}
+.main-tab:hover { color: #fff; background: rgba(255,255,255,0.06); }
+.main-tab.active { color: #fff; border-bottom-color: #3a85c8; background: rgba(255,255,255,0.04); }
+
+/* ── ALGORITMOS: tabs secundarios ── */
+.alg-tabs {
+  display: flex;
+  overflow-x: auto;
+  background: #1a3a5c;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.alg-tabs::-webkit-scrollbar { height: 3px; }
+.alg-tabs::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); }
+.tab-btn {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #a0bdd4;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: .15s;
+  font-family: var(--f);
+  -webkit-tap-highlight-color: rgba(58,133,200,0.2);
+  touch-action: manipulation;
+}
+.tab-btn:hover { color: #fff; background: rgba(255,255,255,0.07); }
+.tab-btn.active { color: #fff; border-bottom-color: #3a85c8; }
+
+/* ── SECTIONS ── */
+.section { display: none; }
+.section.active { display: block; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── FLOW NODES (algoritmos) ── */
+.flow { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.nd {
+  border-radius: 8px; padding: 10px 18px; font-size: 12.5px;
+  font-weight: 600; text-align: center; min-width: 220px; max-width: 520px;
+  width: 100%; position: relative;
+}
+.nd-start  { background: var(--navy); color: #fff; border-radius: 28px; }
+.nd-q      { background: var(--amber-pale); border: 2px solid var(--amber); color: var(--amber); }
+.nd-action { background: var(--sky-pale); border: 1.5px solid var(--sky); color: var(--navy); }
+.nd-uci    { background: var(--navy); color: #fff; }
+.nd-piso   { background: var(--slate); color: #fff; }
+.nd-ok     { background: var(--green-pale); border: 2px solid var(--green); color: var(--green); }
+.nd-warn   { background: var(--red-pale); border: 2px solid var(--red); color: var(--red); }
+.nd-teal   { background: var(--teal-pale); border: 1.5px solid var(--teal); color: var(--teal); }
+.nd-amber  { background: var(--amber-pale); border: 1.5px solid var(--amber); color: var(--amber); }
+.nd-end    { background: var(--mist); border: 1.5px solid var(--rule); color: var(--slate); border-radius: 28px; font-style: italic; }
+.nd small  { display: block; font-weight: 400; font-size: 11px; margin-top: 3px; opacity: .85; }
+.arr { text-align: center; color: var(--sky); font-size: 18px; line-height: 1; margin: 3px 0; }
+.arr-label { font-size: 10.5px; font-weight: 700; color: var(--blue); background: var(--white); border: 1px solid var(--rule); border-radius: 20px; padding: 1px 9px; display: inline-block; margin-bottom: 2px; }
+.branch { display: grid; gap: 16px; width: 100%; margin: 3px 0; }
+.b2 { grid-template-columns: 1fr 1fr; }
+.b3 { grid-template-columns: 1fr 1fr 1fr; }
+.b5 { grid-template-columns: repeat(5, 1fr); }
+@media(max-width:680px){ .b2,.b3,.b5 { grid-template-columns: 1fr; } }
+.branch-col { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.branch-label {
+  font-size: 11px; font-weight: 700;
+  background: var(--white); border: 1px solid var(--rule);
+  border-radius: 20px; padding: 2px 10px;
+  color: var(--slate); margin-bottom: 3px; text-align: center;
+}
+.alg-title { text-align: center; margin-bottom: 20px; }
+.alg-title h2 { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+.alg-title p { font-size: 12px; color: var(--slate); }
+.alg-num {
+  display: inline-block; background: var(--navy); color: #fff;
+  border-radius: 50%; width: 30px; height: 30px; line-height: 30px;
+  font-size: 14px; font-weight: 800; margin-bottom: 8px;
+}
+.legend {
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+  margin: 20px 0 4px; padding: 12px; background: var(--white);
+  border-radius: 8px; border: 1px solid var(--rule);
+}
+.leg-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--slate); }
+.leg-dot { width: 12px; height: 12px; border-radius: 3px; }
+.ref-note {
+  margin-top: 18px; font-size: 11px; color: #778; text-align: center;
+  border-top: 1px solid var(--rule); padding-top: 10px;
+}
+
+/* red-pale needed for alg nodes */
+.nd-warn { --red-pale:#fdf0f0; }
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center; font-size: 11px; color: #888;
+  padding: 18px; border-top: 1px solid #d1dce9;
+  margin-top: 8px;
+}
+
+
+/* ── MOBILE: ALGORITMOS ── */
+@media(max-width:600px){
+  .alg-tabs { gap:4px; padding:8px 6px; overflow-x:auto; flex-wrap:nowrap; }
+  .tab-btn { font-size:11px; padding:6px 10px; white-space:nowrap; }
+  .panel { padding:10px 8px; }
+  .nd { min-width:unset; max-width:100%; font-size:12px; padding:8px 10px; }
+  .nd-q { font-size:12px; }
+  .branch { flex-direction:column; align-items:stretch; gap:8px; }
+  .branch.b2, .branch.b3, .branch.b5 { flex-direction:column; align-items:stretch; }
+  .arm { min-width:unset; width:100%; }
+  .flow { font-size:12px; }
+  .flow h3 { font-size:13px; }
+  .dose-box { font-size:12px; padding:8px 10px; }
+  .legend { flex-direction:column; gap:4px; }
+}
+
+@media print {
+  .main-nav, .alg-tabs, .sec-nav { display: none; }
+  .section { display: block !important; }
+  .panel { display: block !important; }
+}
+</style>
+</head>
+<body onclick="void(0)">
+<!-- onclick="void(0)" en body: iOS Safari necesita que el documento
+     tenga al menos un handler de click para procesar eventos táctiles
+     en elementos hijos dentro de iframes -->
+
+<!-- ══ HEADER INSTITUCIONAL ══ -->
+<div class="inst-hdr">
+  <div class="inst-top">
+    <div class="inst-logo">
+      <div class="inst-logo-img-wrap">
+        <img src="data:image/png;base64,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" alt="Clínica Zabala">
+      </div>
+      <div class="inst-divider"></div>
+      <div class="inst-proa">
+        <span class="proa-label">PROA</span>
+        <span class="proa-sub">Infectología</span>
+      </div>
+    </div>
+    <div class="inst-title">
+      <h1>Vancomicina<br>Guía Clínica y Algoritmos</h1>
+      <div class="sub">Uso optimizado · Dosificación · Monitoreo terapéutico</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ NAVEGACIÓN PRINCIPAL ══ -->
+<div class="main-nav">
+  <button class="main-tab active" onclick="showSection('guia', this)">📋 Guía Clínica</button>
+  <button class="main-tab" onclick="showSection('algoritmos', this)">🔀 Algoritmos por escenario</button>
+</div>
+
+<!-- ══════════════════════════════════
+     SECCIÓN A — GUÍA CLÍNICA
+══════════════════════════════════ -->
+<div class="section active" id="sec-guia">
+  <div class="sec-nav">
+    <div class="sec-nav-inner">
+      <a href="#s1">1 Evaluación</a><a href="#s2">2 Dosificación</a><a href="#s3">3 Administración</a>
+      <a href="#s4">4 Ajuste renal</a><a href="#s5">5 Monitoreo</a><a href="#s6">6 Objetivos</a>
+      <a href="#s7">7 AUC</a><a href="#s8">8 Hemodiálisis</a><a href="#s9">9 CRRT</a>
+      <a href="#s10">10 Riñón hiperfiltrante</a><a href="#s11">11 NTA/IRA</a><a href="#s12">12 Hisopado/HC</a>
+      <a href="#s13">13 Alternativas</a><a href="#s14">14 Duración</a><a href="#s15">15 RAM</a>
+      <a href="#s16">16 Errores</a><a href="#s17">17 Referencias</a>
+    </div>
+  </div>
+  <div class="wrap">
+    
+
+<!-- 1 -->
+<div class="card" id="s1">
+  <div class="sh">📋 1. Evaluación inicial — imprescindible antes de cada indicación</div>
+  <div class="cb">
+    <div class="al ar"><b>⚠️ Checklist obligatorio</b>Peso corporal real · Clearence de creatinina (ClCr) estimado · Hemocultivos antes de iniciar · Hisopado nasal para <em>Staphylococcus aureus</em> meticilino resistente (SAMR) Código 2978 si la indicación es neumonía</div>
+    <div class="g2" style="margin-top:12px">
+      <div class="box" style="border-color:var(--rd);background:var(--rp)">
+        <strong style="color:var(--rd)">🔴 Paciente GRAVE</strong>
+        <ul class="bul" style="margin-top:6px">
+          <li>Sepsis/shock séptico, UCI, bacteriemia, neumonía grave, meningitis, endocarditis, osteomielitis, SAMR probable</li>
+          <li><strong>→ Dosis de carga SIEMPRE, independiente de función renal y ámbito</strong></li>
+          <li>UCI: infusión continua en 24 hs (ajustada a ClCr), inmediatamente después de la carga</li>
+          <li>Piso/Guardia: intermitente ajustada a ClCr (sin inf. continua, salvo que venga de UCI con ella activa)</li>
+          <li>Monitoreo en todos los casos</li>
+        </ul>
+      </div>
+      <div class="box" style="border-color:var(--gd);background:var(--gp)">
+        <strong style="color:var(--gd)">🟢 Paciente NO GRAVE</strong>
+        <ul class="bul" style="margin-top:6px">
+          <li>No requiere dosis de carga</li>
+          <li>Dosis estándar ajustada a ClCr</li>
+          <li>Monitoreo solo si hay factores de riesgo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- GLOSARIO SIGLAS -->
+<div class="card" id="siglas" style="margin-bottom:18px">
+  <div class="sh">📖 Glosario de siglas</div>
+  <div class="cb">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px 20px;font-size:14px;line-height:1.7">
+      <div><b>AUC</b> — Área bajo la curva (concentración-tiempo)</div>
+      <div><b>CIM / MIC</b> — Concentración Inhibitoria Mínima</div>
+      <div><b>ClCr</b> — Clearance de creatinina</div>
+      <div><b>CRRT / TRRC</b> — Terapia de Reemplazo Renal Continua</div>
+      <div><b>SAMR</b> — <em>Staphylococcus aureus</em> meticilino-resistente</div>
+      <div><b>SAMS</b> — <em>Staphylococcus aureus</em> meticilino-sensible</div>
+      <div><b>TDM</b> — Monitoreo terapéutico de fármacos (<em>Therapeutic Drug Monitoring</em>)</div>
+      <div><b>TMP-SMX</b> — Trimetoprima-sulfametoxazol</div>
+      <div><b>UCI</b> — Unidad de Cuidados Intensivos</div>
+      <div><b>VPN</b> — Valor Predictivo Negativo</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="card" id="s2">
+  <div class="sh">💊 2. Dosificación</div>
+  <div class="cb">
+    <h3>2a. Dosis de carga — todos los ámbitos (solo paciente grave)</h3>
+    <div class="al ab"><b>Dosis de carga:</b>25 mg/kg EV (rango 20–25 mg/kg) · máximo <strong>3 g</strong> (2 g en hemodiálisis). Usar siempre <strong>PESO CORPORAL REAL</strong>, incluyendo obesos. La carga no se ajusta por función renal. <sup class="c">[1,2]</sup></div>
+    <div class="g2">
+      <div>
+        <h3>2b. Mantenimiento UCI</h3>
+        <div class="box bb">
+          <strong>Infusión continua en 24 hs</strong>, iniciada inmediatamente post-carga<br>
+          Dosis ajustada a ClCr (tabla §4) · Máx: <strong>4,5 g/día · 2 g/dosis</strong><sup class="c">[1,3]</sup><br>
+          <small>Si pasa a piso con inf. continua activa → continuar la misma modalidad</small>
+        </div>
+      </div>
+      <div>
+        <h3>2c. Mantenimiento piso/guardia</h3>
+        <div class="box">
+          <strong>Infusión intermitente</strong> ajustada a ClCr<br>
+          Máx: <strong>4,5 g/día · 2 g/dosis</strong><sup class="c">[1,3]</sup><br>
+          <small>Si viene de UCI con inf. continua → mantenerla</small>
+        </div>
+      </div>
+    </div>
+    <div class="al aa"><b>⏱️ Clave de administración (piso/guardia, intermitente):</b>Dosis c/12 hs → vancomicina a las <strong>12 hs post-carga</strong>. Dosis c/24 hs (fallo renal) → vancomicina a las <strong>24 hs post-carga</strong>. Lo único que va INMEDIATAMENTE post-carga es la <strong>infusión continua (UCI)</strong>.</div>
+    <div class="al ab"><b>Dosis especiales (meningitis, endocarditis, SAMR con CIM elevada):</b>Carga 30–35 mg/kg EV. Máximo dosis total en el día (carga + mantenimiento): 4,5 g/día. <sup class="c">[1]</sup></div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="card" id="s3">
+  <div class="sh">🏥 3. Administración y preparación</div>
+  <div class="cb">
+    <div class="g2">
+      <div>
+        <h3>Reglas de administración</h3>
+        <ul class="bul">
+          <li><strong>No en bolo IV</strong></li>
+          <li>Tiempo mínimo: <strong>60 min</strong> · máximo: 120 min (evitar síndrome del hombre rojo)<sup class="c">[1]</sup></li>
+          <li>Concentración máx.: <strong>5 mg/ml</strong></li>
+          <li>Preferir vía central. <strong>NO RETRASAR INICIO POR COLOCAR ACCESO CENTRAL</strong> → usar vía periférica y luego gestionar vía central</li>
+          <li>Vía periférica: NO usar inf. continua si dosis ≥3 g/día → usar 1 g/8 hs (riesgo de flebitis)<sup class="c">[1]</sup></li>
+          <li>Solución alcalina con alto riesgo de flebitis — administrar por vía segura</li>
+          <li>Síndrome del hombre rojo: ↓ velocidad + ↑ dilución ± difenhidramina 25–50 mg previo</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Estabilidad y preparación</h3>
+        <table>
+          <tr><th>Paso</th><th>Detalle</th></tr>
+          <tr><td>Reconstitución</td><td>20 ml agua destilada · 24 hs Tº amb · 14 días heladera</td></tr>
+          <tr><td>Solvente</td><td>SF o Dextrosa 5%</td></tr>
+          <tr><td>Concentración</td><td>2,5–5 mg/ml (máx 5 mg/ml)</td></tr>
+          <tr><td>Dilución</td><td>24 hs Tº amb · 14 días heladera</td></tr>
+        </table>
+        <h3>Ejemplos de preparación</h3>
+        <ul class="bul" style="font-size:12px">
+          <li>Intermitente: 1 g + 180 ml SF/Dx5 → 200 ml en 1 h (200 ml/h)</li>
+          <li>Continua 3 g/24 hs: 1,5 g + 270 ml → 300 ml a 25 ml/h (repetir c/12 hs)</li>
+          <li>Continua 2 g/24 hs: 2 g + 360 ml → 400 ml a 16,6 ml/h</li>
+          <li>Continua 1 g/24 hs: 1 g + 180 ml → 200 ml a 8,3 ml/h</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="card" id="s4">
+  <div class="sh">🫘 4. Ajuste de dosis por función renal — mantenimiento</div>
+  <div class="cb">
+    <div class="al aa"><b>⚠️</b>La dosis de CARGA nunca se ajusta por función renal. Solo el mantenimiento.</div>
+    <table>
+      <tr><th>ClCr (ml/min)</th><th>Dosis</th><th>Intervalo intermitente</th><th>Modalidad UCI</th></tr>
+      <tr><td>&gt;90 a &lt;130</td><td>15–20 mg/kg</td><td>c/8–12 hs</td><td>Inf. continua (riñón hiperfiltrante) — ver §10</td></tr>
+      <tr><td>50–90</td><td>15–20 mg/kg</td><td>c/12 hs</td><td>Inf. continua (riñón hiperfiltrante)</td></tr>
+      <tr><td>15 a &lt;50</td><td>10–15 mg/kg</td><td>c/24 hs</td><td>Inf. continua estándar</td></tr>
+      <tr><td>&lt;15</td><td>7 mg/kg/día</td><td>c/24 hs + TDM estrecho</td><td>Inf. continua estándar</td></tr>
+      <tr><td>Hemodiálisis</td><td colspan="3">Ver sección 8</td></tr>
+      <tr><td>TRRC / CRRT</td><td colspan="3">Ver sección 9</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="card" id="s5">
+  <div class="sh">🔬 5. Monitoreo terapéutico — vancocinemia</div>
+  <div class="cb">
+    <h3>5a. Indicaciones de vancocinemia: si el tratamiento con vancomicina va a ser mayor a 5 días + alguno de los siguientes<sup class="c">[1]</sup></h3>
+    <div class="g2">
+      <ul class="bul">
+        <li>IR aguda o crónica sin diálisis · Edad &gt;70 años con IRC</li>
+        <li>Obesidad o desnutrición severa</li>
+        <li>Sepsis o shock séptico · Enfermedad hematológica</li>
+        <li>MIC &gt;1,5 mg/L · Infecciones por SAMR</li>
+      </ul>
+      <ul class="bul">
+        <li>Infecciones graves / difícil acceso (neumonía, meningitis, endocarditis, osteomielitis)</li>
+        <li>Nefrotóxicos concomitantes (PTZ, aminoglucósidos, colistin, anfotericina B, ciprofloxacina, ganciclovir, furosemida)</li>
+        <li>Dosis &gt;4 g/día</li>
+      </ul>
+    </div>
+    <h3>5b. Cuándo obtener el PRIMER nivel valle — intermitente</h3>
+    <table>
+      <tr><th>Situación</th><th>Cuándo obtener</th><th>Aclaración</th></tr>
+      <tr><td>Función renal normal</td><td>Antes de la <strong>4ª dosis</strong></td><td>30 min antes de infundir, contando desde la carga si se indicó</td></tr>
+      <tr><td>IR (dosificación c/24–48 hs)</td><td>Antes de la <strong>2ª dosis</strong></td><td>No esperar la 4ª dosis</td></tr>
+    </table>
+    <div class="al aa"><b>⏱️ Momento crítico (piso/guardia):</b>Dosis c/12 hs → a las <strong>12 hs post-carga</strong>. Dosis c/24 hs → a las <strong>24 hs post-carga</strong>. Lo único INMEDIATO post-carga es la infusión continua (UCI).</div>
+    <h3>5c. Niveles valle posteriores — intermitente</h3>
+    <table>
+      <tr><th>Situación</th><th>Frecuencia</th></tr>
+      <tr><td>Sin cambios, función renal y clínica estables</td><td>30 min antes de infundir · Cada <strong>5–7 días</strong></td></tr>
+      <tr><td>Cualquier modificación de dosis o intervalo</td><td>30 min antes de infundir · Antes de la <strong>4ª dosis de la nueva pauta</strong></td></tr>
+      <tr><td>Paciente crítico, inestable o dosis ≥4 g/día</td><td>30 min antes de infundir · Cada <strong>48 horas</strong>, aunque esté en rango<sup class="c">[1]</sup></td></tr>
+    </table>
+    <h3>5d. Monitoreo en infusión continua (UCI)</h3>
+    <table>
+      <tr><th>Momento</th><th>Cuándo medir</th></tr>
+      <tr><td>Primera determinación</td><td>A partir de las <strong>24 hs del inicio</strong> (cualquier momento del día si CIM = 1 mg/L)<sup class="c">[4,5]</sup></td></tr>
+      <tr><td>Tras cambio de velocidad</td><td>A partir de las <strong>24 hs del cambio</strong></td></tr>
+      <tr><td>Niveles estables en rango</td><td>Cada <strong>48 horas</strong></td></tr>
+    </table>
+    <h3>5e. Precauciones para toma de muestra</h3>
+    <ul class="bul">
+      <li>VALLE: 5–30 min antes de infusión (intermitente)</li>
+      <li>En hemodiálisis intermitente: tomar la muestra <strong>pre-diálisis</strong></li>
+      <li>Brazo contralateral a la vía de administración</li>
+      <li>Vía central multilumen: luz distinta a la de administración</li>
+      <li>En críticos: puede usarse catéter arterial</li>
+      <li>Evitar hemólisis: dirigir sangre a las paredes del tubo</li>
+      <li>Analizar dentro de 2 hs; conservar en heladera hasta 24 hs</li>
+      <li><strong>En infusión continua: no es necesario detener la infusión al momento de la toma</strong></li>
+    </ul>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="card" id="s6">
+  <div class="sh">🎯 6. Objetivos terapéuticos y ajuste de dosis</div>
+  <div class="cb">
+    <table>
+      <tr><th>Nivel valle objetivo</th><th>Indicación</th></tr>
+      <tr><td><strong>10–15 mg/L</strong></td><td>Infecciones no complicadas (piel y partes blandas leve-moderadas). Mantener &gt;10 mg/L y AUC₀₋₂₄ ≥400 para evitar resistencias<sup class="c">[1]</sup></td></tr>
+      <tr><td><strong>15–20 mg/L</strong></td><td>Infecciones graves (neumonía, endocarditis, osteomielitis, meningitis, bacteriemia por S. aureus, críticos). CMI 1–1,5 mg/L. SAMR si AUC no disponible<sup class="c">[1]</sup></td></tr>
+    </table>
+    <div class="al ab" style="margin-top:10px"><b>Infusión continua (UCI):</b>Css objetivo: <strong>20–25 mg/L</strong> · Toxicidad: &gt;80 mg/L<sup class="c">[1,4]</sup></div>
+    <div class="al aa"><b>Toxicidad AUC:</b>AUC &gt;600 mg·h/L → riesgo de nefrotoxicidad. Valle &gt;25 mg/L (intermitente) → suspender o reducir dosis.</div>
+    <h3>Cálculo de nueva dosis</h3>
+    <div class="fm">
+      <span>Nueva dosis (mg/kg/día) = [Última dosis × Objetivo (mg/L)] ÷ Vancocinemia actual (mg/L)</span>
+      <small>Objetivo: Css en inf. continua = 20 mg/L · Css en inf. intermitente = 10–15 mg/L. Confirmar con farmacia/infectología.</small>
+    </div>
+    <ul class="bul" style="font-size:12.5px;margin-top:8px">
+      <li><strong>Intermitente:</strong> 70 kg, 1000 mg c/12 h (28,6 mg/kg/día), vancocinemia 20 mg/L, objetivo 15 → Nueva dosis = 28,6 × 15 ÷ 20 = 21,45 mg/kg/día ≈ 750 mg c/12 h</li>
+      <li><strong>Continua:</strong> 80 kg, 3000 mg/día (37,5 mg/kg/día), vancocinemia 25 mg/L, objetivo 20 → Nueva dosis = 37,5 × 20 ÷ 25 = 30 mg/kg/día = 2400 mg/día</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 7 -->
+<div class="card" id="s7">
+  <div class="sh">📈 7. Cálculo del AUC₀₋₂₄/CIM — monitoreo de segunda generación</div>
+  <div class="cb">
+    <div class="al ab"><b>Guías ASHP/IDSA 2020:</b>El AUC/CIM es el ESTÁNDAR para infecciones graves por SAMR. Target: AUC₀₋₂₄/MIC <strong>400–600 mg·h/L</strong> (MIC = 1 mg/L). AUC &gt;600 → riesgo aumentado de nefrotoxicidad.<sup class="c">[1,3]</sup></div>
+    <div class="g2" style="margin-top:10px">
+      <div class="box bt">
+        <strong>⭐ Opción A — Infusión continua (más simple, UCI)</strong>
+        <div class="fm" style="margin:8px 0;padding:8px"><span style="font-size:13px">AUC₂₄ = Css × 24</span></div>
+        Medir nivel a partir de las 24 hs → multiplicar por 24. Un solo nivel, sin software. Usar cuando el paciente está estable.<sup class="c">[4,13]</sup>
+      </div>
+      <div class="box" style="border-color:#c08000;background:var(--ap)">
+        <strong>⭐ Opción B — Software bayesiano (gold standard)</strong><br>
+        DoseMeRx · InsightRx · Precise PK · TDMx<br>
+        Uno o dos niveles → individualización PK<br>
+        <small>Útil en obesos, críticos, función renal variable.<sup class="c">[1,3]</sup></small>
+      </div>
+    </div>
+    <div class="al at"><b>En la práctica sin software:</b>UCI → Opción A. No retrasar el tratamiento por ausencia de software.</div>
+  </div>
+</div>
+
+<!-- 8 -->
+<div class="card" id="s8">
+  <div class="sh">🩺 8. Hemodiálisis intermitente</div>
+  <div class="cb">
+    <div class="al ab"><b>Objetivo vancocinemia:</b>15–20 mg/L · Carga: 20–25 mg/kg (máximo <strong>2 g</strong>)</div>
+    <div class="al ab"><b>Esquema general:</b>7,5 mg/kg cada 24 hs. Si se fracciona: detallar en la indicación que la dosis del día de diálisis es <strong>POST-DIÁLISIS</strong>. Administrar en el mismo horario todos los días. Indicar vancocinemia por la noche para asegurar que ya se haya realizado la diálisis si correspondiera.</div>
+    <table style="margin-top:10px">
+      <tr><th>Vancocinemia pre-HD (mg/L)</th><th>Conducta</th></tr>
+      <tr><td>&lt;10</td><td>Administrar <strong>15 mg/kg post-HD</strong></td></tr>
+      <tr><td>10–15</td><td>Administrar <strong>500–750 mg o 7,5–10 mg/kg post-HD</strong></td></tr>
+      <tr><td>15–20</td><td>Administrar <strong>250–500 mg o 5 mg/kg post-HD</strong></td></tr>
+      <tr><td>20–25</td><td>Saltear dosis o 250 mg / 2,5 mg/kg · Controlar 4–6 hs post-siguiente diálisis, redosar si &lt;20</td></tr>
+      <tr><td>&gt;25</td><td>No administrar hasta niveles en rango · Controlar 4–6 hs post-siguiente diálisis</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- 9 -->
+<div class="card" id="s9">
+  <div class="sh">💉 9. Terapia de reemplazo renal continua (TRRC / CRRT)</div>
+  <div class="cb">
+    <div class="al aa"><b>⚠️ Alta variabilidad PK en CRRT:</b>La eliminación depende de la tasa de efluente (DFR). A mayor intensidad → mayor clearance → riesgo de niveles subterapéuticos.<sup class="c">[32,33,36]</sup></div>
+    <div class="g2">
+      <div>
+        <h3>Dosis de carga en CRRT</h3>
+        <div class="box bb">25–30 mg/kg EV. En nuestro contexto con DFR alta (25–45 ml/kg/h, filtro Ultraflux AV1000): <strong>carga 35 mg/kg</strong>. Peso corporal real. Sin ajuste de la carga por CRRT.<sup class="c">[36]</sup></div>
+        <h3>Mantenimiento — DFR 25–45 ml/kg/h</h3>
+        <table><tr><th>DFR</th><th>Dosis</th></tr>
+        <tr><td>25–45 ml/kg/hora</td><td><strong>15–20 mg/kg/día</strong><sup class="c">[35]</sup></td></tr></table>
+      </div>
+      <div>
+        <h3>Monitoreo en CRRT</h3>
+        <div class="box bt">
+          <ul class="bul">
+            <li>Objetivo AUC₂₄/MIC: 400–600 mg·h/L<sup class="c">[1,32]</sup></li>
+            <li>Primera determinación: 24 hs post-inicio</li>
+            <li>Control: c/48 hs (c/24 hs si riesgo de nefrotoxicidad)</li>
+            <li>PK afectada por: diuresis residual, albúmina, vasopresores<sup class="c">[32,36]</sup></li>
+          </ul>
+        </div>
+        <div class="al at"><b>Infusión continua en CRRT:</b>AUC = Css × 24. Target Css: 20–25 mg/L.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 10 -->
+<div class="card" id="s10">
+  <div class="sh">⚡ 10. Riñón hiperfiltrante (ARC) — UCI</div>
+  <div class="cb">
+    <div class="al ar"><b>⚠️ Presente en 30–65% de los críticos.</b>Definición: ClCr &gt;130 ml/min/1,73 m². Causa niveles subterapéuticos con dosis estándar.<sup class="c">[40,41,46]</sup></div>
+    <div class="g2">
+      <div>
+        <h3>¿Cómo sospechar? (≥2 de los siguientes)</h3>
+        <ul class="bul">
+          <li>Edad &lt;50 años (principal predictor), especialmente en estados hiperdinámicos: sepsis/shock en resucitación, trauma, quemaduras, lesión neurológica aguda<sup class="c">[41]</sup></li>
+          <li>Creatinina aparentemente normal con niveles de vancomicina persistentemente bajos</li>
+          <li>Sin enfermedad renal crónica conocida</li>
+          <li>Confirmar: ClCr medido en orina de 4–8 hs &gt;130 ml/min/1,73 m²</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Manejo</h3>
+        <ul class="bul">
+          <li>Dosis: 40–45 mg/kg/día (tabla §4)</li>
+          <li>Preferir infusión continua para Css estable<sup class="c">[42]</sup></li>
+          <li>Si intermitente: c/6–8 hs</li>
+          <li>Vancocinemia c/24–48 hs</li>
+          <li>Considerar linezolid en neumonía si no se alcanza target<sup class="c">[42]</sup></li>
+        </ul>
+        <div class="al aa"><b>⚠️ Riesgo paradójico:</b>Pueden desarrollar IRA rápidamente si la función renal se normaliza sin ajuste de dosis.<sup class="c">[44]</sup></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 11 -->
+<div class="card" id="s11">
+  <div class="sh">🔴 11. Necrosis tubular aguda (NTA) / Injuria renal aguda (IRA)</div>
+  <div class="cb">
+    <div class="al ar"><b>Definición KDIGO:</b>↑ creatinina ≥0,3 mg/dl en 48 hs  ó  ≥1,5× basal en 7 días  ó  diuresis &lt;0,5 ml/kg/h por ≥6 hs<sup class="c">[55,56]</sup></div>
+    <div class="g2">
+      <div>
+        <h3>Factores de riesgo independientes<sup class="c">[51,57]</sup></h3>
+        <ul class="bul">
+          <li>Edad avanzada · AUC elevado en estado estacionario</li>
+          <li>Duración prolongada</li>
+          <li>Nefrotóxicos: loop diuretics, PTZ, aminoglucósidos</li>
+          <li>UCI, vasopresores, sepsis grave</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Conducta ante IRA</h3>
+        <ul class="bul">
+          <li>Suspender temporalmente si creatinina ↑ significativamente</li>
+          <li>Reevaluar todos los nefrotóxicos concomitantes</li>
+          <li>Si persiste → daptomicina (bacteriemia) o linezolid (neumonía)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="al at"><b>Prevención:</b>Monitoreo por AUC (evitar &gt;600) · Minimizar duración · Desescalar con hisopado/cultivos · Evitar combinaciones nefrotóxicas.<sup class="c">[48,57]</sup></div>
+  </div>
+</div>
+
+<!-- 12 -->
+<div class="card" id="s12">
+  <div class="sh">🧬 12. Diagnóstico de SAMR — hisopado nasal y hemocultivos</div>
+  <div class="cb">
+    <div class="al ar"><b>Hemocultivos:</b>SIEMPRE al menos 2 muestras (1 par) antes del primer antibiótico. HC negativos a 24–36 hs + mejoría clínica y/o hisopado nasal negativo → considerar suspensión del empírico. Bacteriemia persistente (&gt;48 hs) → buscar foco (eco, imágenes), evaluar CIM y vancocinemia, y/o rotar/combinar.<sup class="c">[11,12]</sup></div>
+    <div class="al ag"><b>✅ Stewardship antimicrobiano:</b>Solicitar <strong>hisopado nasal SAMR</strong> en TODO paciente con vancomicina empírica por <strong>neumonía</strong> → si negativo, suspender en &lt;24 hs. VPN &gt;95–98%. Estrategia validada para desescalada sin aumento de mortalidad. <strong>No usar para bacteriemia, endocarditis, osteomielitis ni meningitis.</strong><sup class="c">[15,17]</sup></div>
+  </div>
+</div>
+
+<!-- 13 -->
+<div class="card" id="s13">
+  <div class="sh">🔄 13. Alternativas a vancomicina</div>
+  <div class="cb">
+    <div class="al aa"><b>Principio:</b>Si se usa vancomicina, usarla bien. Pero en ciertos contextos las alternativas tienen mejor evidencia o perfil de seguridad.<sup class="c">[24,26]</sup></div>
+    <table style="margin-top:10px">
+      <tr><th>Fármaco</th><th>Indicaciones preferentes</th><th>Comentarios clave</th></tr>
+      <tr><td><strong>Daptomicina</strong><br><small>10–12 mg/kg/día</small></td><td>Bacteriemia SAMR, endocarditis derecha, piel y partes blandas</td><td>Superior en bacteriemia y endocarditis. <strong>NO en neumonía</strong> (inactivada por surfactante). Monitorear CPK.<sup class="c">[24,26]</sup></td></tr>
+      <tr><td><strong>Linezolid</strong><br><small>600 mg c/12 hs IV/VO</small></td><td>Neumonía SAMR, piel/partes blandas</td><td>Superior a vanco en neumonía. Bacteriostático. VO disponible. <strong>NO en bacteriemia/endocarditis.</strong> Monitorear trombocitopenia (&gt;10–14 días).<sup class="c">[24,25,26]</sup></td></tr>
+      <tr><td><strong>Ceftarolina</strong><br><small>600 mg c/8–12 hs</small></td><td>Bacteriemia SAMR persistente, combinación</td><td>Cefalosporina anti-SAMR. Útil como rescate o combinación en bacteriemia refractaria y endocarditis.<sup class="c">[27,29]</sup></td></tr>
+      <tr><td><strong>Cefazolina</strong></td><td>SAMS confirmado</td><td><strong>SIEMPRE rotar si cepa es SAMS.</strong> Superior a vanco en mortalidad y resultados clínicos.<sup class="c">[28]</sup></td></tr>
+      <tr><td><strong>TMP-SMX</strong></td><td>Step-down oral SAMR</td><td>No como primera línea IV. Útil para completar tratamiento ambulatorio.<sup class="c">[24]</sup> No usar si ClCr &lt;10 ml/min o en diálisis.</td></tr>
+      <tr><td><strong>Teicoplanina</strong></td><td>Segunda línea si vanco contraindicada</td><td>Glucopéptido alternativo, c/24 hs.</td></tr>
+    </table>
+    <div class="al ab" style="margin-top:8px"><b>Guía rápida:</b>Neumonía SAMR → linezolid · Bacteriemia/endocarditis → daptomicina · Bacteriemia persistente &gt;48 hs → agregar ceftarolina · SAMS confirmado → cefazolina</div>
+  </div>
+</div>
+
+<!-- 14 -->
+<div class="card" id="s14">
+  <div class="sh">⏱️ 14. Duración del tratamiento</div>
+  <div class="cb">
+    <table>
+      <tr><th>Diagnóstico / Situación</th><th>Duración</th><th>Comentario</th></tr>
+      <tr><td>Neumonía empírica — hisopado nasal negativo + mejoría</td><td><strong>Suspender en &lt;24 hs del resultado</strong></td><td>No esperar cultivos<sup class="c">[15,17]</sup></td></tr>
+      <tr><td>Piel y partes blandas no complicada</td><td>5–7 días (hasta 14 si extensa)</td><td>Desescalar a VO si buena respuesta</td></tr>
+      <tr><td>Bacteriemia no complicada SAMR (&lt;48 hs HC neg, sin foco)</td><td>Mínimo <strong>14 días</strong> desde 1er HC negativo</td><td>Ecocardiograma obligatorio.<sup class="c">[24,28]</sup> Score VIRSTA + fondo de ojo + eco abdominal</td></tr>
+      <tr><td>Bacteriemia complicada (HC persistentes &gt;48 hs / foco metastásico)</td><td>Mínimo <strong>28 días</strong></td><td>Endocarditis protésica hasta 6 semanas.<sup class="c">[24]</sup> Ecocardiograma. Score VIRSTA + FO + eco abd.</td></tr>
+      <tr><td>Endocarditis nativa por SAMR</td><td><strong>6 semanas</strong></td><td>Con dosificación guiada por AUC.<sup class="c">[24]</sup> <strong>PREFERIR DAPTOMICINA</strong></td></tr>
+      <tr><td>Osteomielitis</td><td>4–6 semanas IV ± step-down oral</td><td>Según evolución</td></tr>
+      <tr><td>Meningitis</td><td>10–14 días</td><td>Altas dosis, monitoreo AUC</td></tr>
+    </table>
+    <div class="al ag" style="margin-top:8px"><b>⬇️ Desescalamiento a las 48–72 hs:</b>En todo paciente con vancomicina empírica, revisar cultivos, hisopado nasal, evolución. Si posible → suspender, desescalar o rotar a VO.<sup class="c">[24]</sup></div>
+  </div>
+</div>
+
+<!-- 15 -->
+<div class="card" id="s15">
+  <div class="sh">⚠️ 15. Reacciones adversas más frecuentes</div>
+  <div class="cb">
+    <div class="g2">
+      <ul class="bul"><li><strong>Nefrotoxicidad / IRA</strong> — monitorear creatinina c/48–72 hs</li><li><strong>Síndrome del hombre rojo</strong></li><li><strong>Neutropenia, trombocitopenia, pancitopenia</strong></li></ul>
+      <ul class="bul"><li><strong>Fiebre</strong></li><li><strong>Tinnitus, vértigo</strong> (ototoxicidad, rara con monitoreo)</li><li><strong>Reacción de hipersensibilidad</strong></li></ul>
+    </div>
+  </div>
+</div>
+
+<!-- 16 -->
+<div class="card" id="s16">
+  <div class="sh">🚫 16. Errores frecuentes — "Los 10 mandamientos"</div>
+  <div class="cb">
+    <div class="g2">
+      <ol style="padding-left:18px;font-size:13px">
+        <li style="margin-bottom:6px">No poner dosis de carga por "fallo renal" → <strong>la carga va SIEMPRE</strong></li>
+        <li style="margin-bottom:6px">Usar peso ajustado en obesos → <strong>PESO CORPORAL REAL siempre</strong></li>
+        <li style="margin-bottom:6px">Monitorear solo por valle sin calcular AUC en SAMR → <strong>calcular AUC</strong></li>
+        <li style="margin-bottom:6px">Dar la siguiente dosis inmediatamente post-carga → <strong>esperar 12 o 24 hs</strong></li>
+        <li style="margin-bottom:6px">No pedir hisopado nasal SAMR en neumonía → <strong>solicitarlo siempre</strong></li>
+      </ol>
+      <ol start="6" style="padding-left:18px;font-size:13px">
+        <li style="margin-bottom:6px">Vía periférica para inf. continua ≥3 g/día → <strong>usar vía central</strong></li>
+        <li style="margin-bottom:6px">No ajustar en CRRT o riñón hiperfiltrante → <strong>ajustar siempre</strong></li>
+        <li style="margin-bottom:6px">Continuar vancomicina cuando el cultivo confirma SAMS → <strong>rotar a cefazolina SIEMPRE</strong></li>
+        <li style="margin-bottom:6px">No hacer ecocardiograma en bacteriemia por S. aureus → <strong>hacer eco</strong></li>
+        <li style="margin-bottom:6px">Usar linezolid en bacteriemia/endocarditis → <strong>solo en neumonía y PPBB</strong></li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- 17 -->
+<div class="card" id="s17">
+  <div class="sh">📚 17. Referencias bibliográficas</div>
+  <div class="cb">
+    <p style="font-size:11.5px;color:#666;margin-bottom:10px;font-style:italic">Numeradas según aparición en el texto. Acceder a través de PubMed/PMC.</p>
+    <ol class="ref-list">
+      <li>[1] Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious MRSA infections: revised consensus guideline by ASHP, IDSA, PIDS, SIDP. <em>Am J Health-Syst Pharm.</em> 2020;77(11):835–864.</li>
+      <li>[2] Williams C, et al. Optimal Weight-Based Dosing of Vancomycin to Achieve AUC 400–600 Stratified by BMI. <em>Antimicrob Steward Healthc Epidemiol.</em> 2024;4(1):e296.</li>
+      <li>[3] DoseMeRx. Vancomycin Dosing Guidelines 2020: From Trough to AUC. doseme-rx.com. 2021.</li>
+      <li>[4] NCT04648696. Safety and Outcomes: Continuous vs Intermittent Infusion Vancomycin. ClinicalTrials.gov.</li>
+      <li>[5] Xue D, et al. Continuous vs intermittent infusion vancomycin in critically ill patients (CVVH). <em>BMC Infect Dis.</em> 2022;22:621.</li>
+      <li>[11] Johns Hopkins ABX Guide. Staphylococcus aureus. hopkinsguides.com. 2025.</li>
+      <li>[12] Hicks AS, et al. Early Ceftaroline-Based Combination Therapy for MRSA Bacteremia. PMC10980158. 2024.</li>
+      <li>[13] CI approach to vancomycin AUC monitoring: AUC = Css × 24.</li>
+      <li>[15] Voss K, et al. Vancomycin Discontinuation: Negative Nasal MRSA PCR in Pneumonia. <em>Open Forum Infect Dis.</em> 2019;6(Suppl 2):S671.</li>
+      <li>[16] Dangerfield B, et al. Discontinuation of Empiric Vancomycin in Suspected MRSA HCAP. <em>Clin Infect Dis.</em> 2012. PMC3591869.</li>
+      <li>[17] Banaei N, Deresinski S, Holubar M. Pharmacist-Driven MRSA Nasal PCR Protocol. <em>Open Forum Infect Dis.</em> 2021;8(4):ofab099.</li>
+      <li>[23] Stanford Medicine. FAQ About MRSA PCR Nasal Screening. med.stanford.edu. 2021.</li>
+      <li>[24] Gudiol C, et al. Treatment of MRSA: Updated Guidelines from the UK. <em>JAC-Antimicrobial Resistance.</em> 2021;3(1):dlaa114.</li>
+      <li>[25] Medical Letter. Drugs for MRSA with Reduced Susceptibility to Vancomycin. 2009.</li>
+      <li>[26] Tong SYC, et al. Comparative effectiveness: six antibiotics in MRSA. <em>Int J Infect Dis.</em> 2024.</li>
+      <li>[27,29] Hicks AS, et al. Early Ceftaroline Combination for MRSA Bacteremia. PMC10980158. 2024.</li>
+      <li>[28] Johns Hopkins ABX Guide. S. aureus — prefer cefazolin for MSSA. 2025.</li>
+      <li>[32] Yu L, et al. Population PK of vancomycin in CRRT. <em>Front Pharmacol.</em> 2023. PMC10785304.</li>
+      <li>[33] Srour N, Lopez C, et al. Vancomycin dosing in high-intensity CRRT. <em>Pharmacotherapy.</em> 2023;43(10):1015–1023.</li>
+      <li>[34] Srour N, et al. Vancomycin up to 27 mg/kg/day in high-intensity CRRT. Houston Methodist Scholars.</li>
+      <li>[35] Wang C, et al. Vancomycin exposure target in ICU patients undergoing CRRT. <em>Pharmacotherapy.</em> 2023;43(3):180–188.</li>
+      <li>[36] Systematic Review 2025. Optimizing Vancomycin Dosing in CRRT. <em>Pharmaceutics.</em> 2025. doi:10.3390/pharmaceutics18030322.</li>
+      <li>[40] Tesfamariam NS, et al. Impact of ARC on Vancomycin PK/PD. <em>J Clin Med.</em> 2024;13(8):2317.</li>
+      <li>[41] Yi Y, et al. ARC and Vancomycin PK/PD in Critically Ill Patients. <em>Bull Pioneer Res Med Clin Sci.</em> 2024;4(2):78–87.</li>
+      <li>[42] Frontiers in Pharmacology. Individualized antibiotic dosage in patients with ARC. 2023.</li>
+      <li>[44] Omnicuris. Vancomycin AKI in T2DM patients with ARC. Case report 2024.</li>
+      <li>[46] He P, et al. Higher vancomycin doses in critically ill patients with ARC. <em>Transl Androl Urol.</em> 2020.</li>
+      <li>[48] AKI Study. Vancomycin-induced AKI: trough vs AUC monitoring. PMC10753493. 2023.</li>
+      <li>[49] Marovič A, Vovk T, Petre M. Navigating Vancomycin and AKI. <em>Antibiotics.</em> 2025;14(5):438.</li>
+      <li>[50] Real-world TDM study. Therapeutic drug monitoring in vancomycin. PMC12457563.</li>
+      <li>[51] Marovič A, et al. Risk factors for AKI in AUC-guided vancomycin monitoring. <em>Antibiotics.</em> 2025.</li>
+      <li>[55] KDIGO 2012 Clinical Practice Guideline for AKI. <em>Kidney Int Suppl.</em> 2012;2(1):1–138.</li>
+      <li>[57] Lodise TP, Patel N. Minimizing Risk of Vancomycin-Associated Nephrotoxicity. PMC6616424. 2019.</li>
+    </ol>
+  </div>
+</div>
+
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SECCIÓN B — ALGORITMOS
+══════════════════════════════════ -->
+<div class="section" id="sec-algoritmos">
+  <div class="alg-tabs">
+    
+  <button class="tab-btn active" onclick="show(0)">1 · Inicio de vancomicina</button>
+  <button class="tab-btn" onclick="show(1)">2 · UCI — Infusión continua</button>
+  <button class="tab-btn" onclick="show(2)">3 · Piso / Guardia</button>
+  <button class="tab-btn" onclick="show(3)">4 · Riñón hiperfiltrante</button>
+  <button class="tab-btn" onclick="show(4)">5 · Hemodiálisis</button>
+
+  </div>
+  <div class="wrap">
+    
+
+<!-- ══════════════════════════════════════════
+     ALGORITMO 1 — INICIO
+══════════════════════════════════════════ -->
+<div class="panel active" id="p0">
+  <div class="alg-title">
+    <div class="alg-num">1</div>
+    <h2>Inicio de vancomicina</h2>
+    <p>Evaluación inicial, decisión de carga y selección de modalidad de mantenimiento</p>
+  </div>
+  <div class="flow">
+
+    <div class="nd nd-start">Indicación de vancomicina</div>
+    <div class="arr">↓</div>
+
+    <div class="nd nd-action">
+      ✅ Requisitos obligatorios antes de iniciar
+      <small>Peso corporal real · clearance de creatinina (ClCr) estimado · Hemocultivos antes de iniciar · Hisopado nasal Staphylococcus aureus resistente a meticilina (SAMR) (Cód. 2978) en caso de neumonía</small>
+    </div>
+    <div class="arr">↓</div>
+
+    <div class="nd nd-q">¿El paciente está GRAVE?
+      <small>Sepsis/shock · Unidad de Cuidados Intensivos (UCI) · Bacteriemia · Neumonía grave · Meningitis · Endocarditis · Osteomielitis · SAMR probable</small>
+    </div>
+    <div class="arr">↓</div>
+
+    <div class="branch b2">
+      <div class="branch-col">
+        <div class="branch-label">🔴 SÍ — Paciente grave</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-warn">
+          DOSIS DE CARGA
+          <small>25 mg/kg endovenosa (EV) · máx 3 g<br>Peso corporal real · No ajustar por función renal<br>[1,2]</small>
+        </div>
+        <div class="arr">↓</div>
+        <div class="nd nd-q">¿Ámbito de internación?</div>
+        <div class="arr">↓</div>
+        <div class="branch b2">
+          <div class="branch-col">
+            <div class="branch-label">🏥 UCI</div>
+            <div class="arr">↓</div>
+            <div class="nd nd-uci">
+              Infusión continua 24 hs
+              <small>Iniciar INMEDIATAMENTE post-carga<br>Dosis ajustada a ClCr<br>Máx: 4,5 g/día</small>
+            </div>
+            <div class="arr">↓</div>
+            <div class="nd nd-teal" style="font-size:11.5px">→ Ver Algoritmo 2</div>
+          </div>
+          <div class="branch-col">
+            <div class="branch-label">🏨 Piso / Guardia</div>
+            <div class="arr">↓</div>
+            <div class="nd nd-piso">
+              Infusión intermitente
+              <small>Dosis ajustada a ClCr<br>Máx: 4,5 g/día · 2 g/dosis<br>1ª dosis: a las 12 hs post-carga (c/12h) o 24 hs (c/24h)</small>
+            </div>
+            <div class="arr">↓</div>
+            <div class="nd nd-teal" style="font-size:11.5px">→ Ver Algoritmo 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="branch-col">
+        <div class="branch-label">🟢 NO — Paciente no grave</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-ok">
+          Sin dosis de carga
+          <small>Dosis estándar ajustada a ClCr<br>Infusión intermitente</small>
+        </div>
+        <div class="arr">↓</div>
+        <div class="nd nd-q">¿Factores de riesgo para monitoreo?
+          <small>insuficiencia renal (IR) · Obesidad · Nefrotóxicos · Dosis &gt;4 g/día · SAMR · Infección grave</small>
+        </div>
+        <div class="arr">↓</div>
+        <div class="branch b2">
+          <div class="branch-col">
+            <div class="branch-label">SÍ</div>
+            <div class="arr">↓</div>
+            <div class="nd nd-action">Vancocinemia:<br>Antes 4ª dosis (función renal normal (FRN))<br>Antes 2ª dosis (IR)</div>
+          </div>
+          <div class="branch-col">
+            <div class="branch-label">NO</div>
+            <div class="arr">↓</div>
+            <div class="nd nd-end">Sin monitoreo<br>sistemático</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arr" style="margin-top:10px">↓</div>
+    <div class="nd nd-action">
+      Revisión a las 48–72 hs en todos los casos
+      <small>Cultivos · Hisopado nasal · Evolución clínica → desescalar si es posible</small>
+    </div>
+
+  </div>
+  <div class="legend">
+    <div class="leg-item"><div class="leg-dot" style="background:var(--amber);"></div>Decisión / pregunta</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--navy);"></div>UCI</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--slate);"></div>Piso / Guardia</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--red);border:2px solid var(--red);"></div>Alerta / Acción crítica</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--green);"></div>Positivo / Sin acción</div>
+  </div>
+  <div class="ref-note">Referencias: [1] Rybak MJ et al. ASHP/IDSA 2020 · [2] Williams C et al. 2024</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ALGORITMO 2 — UCI INFUSIÓN CONTINUA
+══════════════════════════════════════════ -->
+<div class="panel" id="p1">
+  <div class="alg-title">
+    <div class="alg-num">2</div>
+    <h2>Unidad de Cuidados Intensivos (UCI) — Infusión continua</h2>
+    <p>Dosificación, monitoreo y ajuste con infusión continua en 24 hs</p>
+  </div>
+  <div class="flow">
+
+    <div class="nd nd-start">Paciente grave en UCI<br>post-dosis de carga (25 mg/kg endovenosa (EV))</div>
+    <div class="arr">↓</div>
+
+    <div class="nd nd-action">
+      Medir clearance de creatinina (ClCr) en orina de 4–8 hs (ClCr medido)
+      <small>No usar CKD-EPI ni Cockcroft-Gault en UCI — imprecisas en críticos</small>
+    </div>
+    <div class="arr">↓</div>
+
+    <div class="nd nd-q">¿ClCr medido?</div>
+    <div class="arr">↓</div>
+
+    <div class="branch b3">
+      <div class="branch-col">
+        <div class="branch-label">≥130 ml/min</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-warn">Riñón hiperfiltrante<br><small>→ Ver Algoritmo 4</small></div>
+      </div>
+      <div class="branch-col">
+        <div class="branch-label">15–129 ml/min</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-uci">
+          Infusión continua 24 hs
+          <small>15–30 mg/kg/día según ClCr<br>(tabla §4 de la guía)<br>Máx: 4,5 g/día</small>
+        </div>
+      </div>
+      <div class="branch-col">
+        <div class="branch-label">&lt;15 ml/min / terapia de reemplazo renal continua (CRRT)</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-amber">7 mg/kg/día (ClCr &lt;15)<br>o ver Algoritmo 5 (hemodiálisis (HD))<br><small>o guía CRRT §9</small></div>
+      </div>
+    </div>
+
+    <div class="arr" style="margin-top:8px">↓</div>
+    <div class="nd nd-action">
+      Primera vancocinemia: a partir de las 24 hs del inicio
+      <small>Si concentración inhibitoria mínima (CIM) = 1 mg/L: cualquier momento del día tras las 24 hs · No interrumpir la infusión para tomar la muestra</small>
+    </div>
+    <div class="arr">↓</div>
+
+    <div class="nd nd-q">
+      ¿concentración sérica en estado estacionario (Css) (concentración sérica en estado estacionario)?
+      <small>Objetivo: 20–25 mg/L · Toxicidad: &gt;80 mg/L</small>
+    </div>
+    <div class="arr">↓</div>
+
+    <div class="branch b3">
+      <div class="branch-col">
+        <div class="branch-label">🟢 20–25 mg/L</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-ok">
+          En rango ✓
+          <small>Continuar misma dosis<br>Repetir vancocinemia c/48 hs</small>
+        </div>
+        <div class="arr">↓</div>
+        <div class="nd nd-action" style="font-size:11.5px">
+          Calcular área bajo la curva (AUC)₂₄ = Css × 24
+          <small>Objetivo: 400–600 mg·h/L</small>
+        </div>
+      </div>
+      <div class="branch-col">
+        <div class="branch-label">🔵 &lt;20 mg/L</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-uci">
+          Subterapéutico
+          <small>Ajustar con fórmula:<br>Nueva dosis = Dosis actual × 20 ÷ Css actual<br>Repetir vancocinemia a las 24 hs del cambio</small>
+        </div>
+        <div class="arr">↓</div>
+        <div class="nd nd-q" style="font-size:11.5px">¿ClCr ≥130? → Algoritmo 4</div>
+      </div>
+      <div class="branch-col">
+        <div class="branch-label">🔴 &gt;25 mg/L</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-warn">
+          Supraterapeútico
+          <small>Reducir velocidad o interrumpir<br>Nueva dosis = Dosis actual × 20 ÷ Css actual<br>Monitorear creatinina</small>
+        </div>
+        <div class="arr">↓</div>
+        <div class="nd nd-q" style="font-size:11.5px">Si Css &gt;80 → suspender temporalmente</div>
+      </div>
+    </div>
+
+    <div class="arr" style="margin-top:8px">↓</div>
+    <div class="nd nd-action">
+      Monitoreo posterior
+      <small>Sin cambios + niveles estables → c/48 hs · Paciente crítico inestable o dosis ≥4 g/día → c/48 hs aunque esté en rango · Tras cambio de velocidad → repetir a las 24 hs del cambio</small>
+    </div>
+    <div class="arr">↓</div>
+    <div class="nd nd-action">
+      Revisión diaria: ¿Debe seguir indicada la vancomicina?
+      <small>Ver: cultivos, hisopado nasal, evolución del paciente</small>
+      <small style="margin-top:4px;display:block">Considerar desescalar o rotar de acuerdo a esa evaluación</small>
+    </div>
+
+  </div>
+  <div class="ref-note">Referencias: [1] Rybak MJ et al. ASHP/IDSA 2020 · [4] ClinicalTrials NCT04648696 · [5] Xue D et al. 2022</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ALGORITMO 3 — PISO / GUARDIA
+══════════════════════════════════════════ -->
+<div class="panel" id="p2">
+  <div class="alg-title">
+    <div class="alg-num">3</div>
+    <h2>Piso / Guardia — Infusión intermitente</h2>
+    <p>Obtención de niveles valle, ajuste de dosis y criterios de monitoreo</p>
+  </div>
+  <div class="flow">
+
+    <div class="nd nd-start">Paciente en piso o guardia<br>post-dosis de carga (25 mg/kg endovenosa (EV)) o sin carga (no grave)</div>
+    <div class="arr">↓</div>
+
+    <div class="nd nd-q">¿Función renal?</div>
+    <div class="arr">↓</div>
+
+    <div class="branch b3">
+      <div class="branch-col">
+        <div class="branch-label">clearance de creatinina (ClCr) ≥50 ml/min<br>(función renal normal (FRN))</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-piso">15–20 mg/kg c/12 hs<br><small>Máx 2 g/dosis · 4,5 g/día</small></div>
+        <div class="arr">↓</div>
+        <div class="nd nd-amber">1ª dosis de mantenimiento:<br>A las 12 hs post-carga<br><small>(no inmediato)</small></div>
+        <div class="arr">↓</div>
+        <div class="nd nd-action">1ª vancocinemia:<br>Antes de la 4ª dosis<br><small>30 min antes de infundir</small></div>
+      </div>
+      <div class="branch-col">
+        <div class="branch-label">ClCr 15–49 ml/min<br>(insuficiencia renal (IR) moderada)</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-piso">10–15 mg/kg c/24 hs<br><small>Máx 2 g/dosis · 4,5 g/día</small></div>
+        <div class="arr">↓</div>
+        <div class="nd nd-amber">1ª dosis de mantenimiento:<br>A las 24 hs post-carga<br><small>(no inmediato)</small></div>
+        <div class="arr">↓</div>
+        <div class="nd nd-action">1ª vancocinemia:<br>Antes de la 2ª dosis<br><small>No esperar la 4ª dosis</small></div>
+      </div>
+      <div class="branch-col">
+        <div class="branch-label">ClCr &lt;15 ml/min<br>(IR grave)</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-warn">7 mg/kg c/24–48 hs<br><small>Monitoreo estrecho<br>Considerar nefrólogo</small></div>
+        <div class="arr">↓</div>
+        <div class="nd nd-action">1ª vancocinemia:<br>Antes de la 2ª dosis</div>
+      </div>
+    </div>
+
+    <div class="arr" style="margin-top:8px">↓</div>
+    <div class="nd nd-q">¿Resultado de vancocinemia (nivel valle)?
+      <small>Objetivo: 10–15 mg/L (no grave) · 15–20 mg/L (grave)</small>
+    </div>
+    <div class="arr">↓</div>
+
+    <div class="branch b3">
+      <div class="branch-col">
+        <div class="branch-label">🟢 En rango</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-ok">Continuar misma dosis<br><small>Repetir c/5–7 días si estable<br>c/48 hs si crítico o dosis ≥4 g/día</small></div>
+      </div>
+      <div class="branch-col">
+        <div class="branch-label">🔵 Por debajo</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-piso">Aumentar dosis o reducir intervalo<br><small>Nueva dosis = Dosis actual × Objetivo ÷ Nivel actual<br>Repetir antes de la 4ª dosis de nueva pauta</small></div>
+      </div>
+      <div class="branch-col">
+        <div class="branch-label">🔴 Por encima</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-warn">Reducir dosis o alargar intervalo<br><small>Monitorear creatinina<br>Repetir antes de la 4ª dosis de nueva pauta<br>Si &gt;25 mg/L: suspender temporalmente</small></div>
+      </div>
+    </div>
+
+    <div class="arr" style="margin-top:8px">↓</div>
+    <div class="nd nd-action">
+      Revisión a las 48–72 hs
+      <small>Cultivos · Hisopado nasal Staphylococcus aureus resistente a meticilina (SAMR) · Evolución clínica → desescalar o rotar si es posible</small>
+    </div>
+    <div class="arr">↓</div>
+    <div class="nd nd-q">¿El paciente pasa a Unidad de Cuidados Intensivos (UCI)?</div>
+    <div class="arr">↓</div>
+    <div class="branch b2">
+      <div class="branch-col">
+        <div class="branch-label">SÍ</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-uci">Rotar a infusión continua<br><small>→ Ver Algoritmo 2</small></div>
+      </div>
+      <div class="branch-col">
+        <div class="branch-label">NO</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-ok">Continuar con infusión intermitente<br><small>Monitoreo según pauta</small></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="ref-note">Referencias: [1] Rybak MJ et al. ASHP/IDSA 2020</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ALGORITMO 4 — RIÑÓN HIPERFILTRANTE
+══════════════════════════════════════════ -->
+<div class="panel" id="p3">
+  <div class="alg-title">
+    <div class="alg-num">4</div>
+    <h2>Riñón hiperfiltrante</h2>
+    <p>Sospecha, confirmación y manejo en paciente crítico</p>
+  </div>
+  <div class="flow">
+
+    <div class="nd nd-start">Paciente en Unidad de Cuidados Intensivos (UCI) con vancocinemia persistentemente baja<br>o factores clínicos de riesgo</div>
+    <div class="arr">↓</div>
+
+    <div class="nd nd-q">
+      ¿Sospechar riñón hiperfiltrante? (≥2 criterios)
+      <small>Edad &lt;50 años · Sepsis/shock en resucitación · Trauma · Quemados · Lesión neurológica · Creatinina normal con niveles bajos · Sin enfermedad renal crónica (ERC) conocida</small>
+    </div>
+    <div class="arr">↓</div>
+
+    <div class="branch b2">
+      <div class="branch-col">
+        <div class="branch-label">🔴 SÍ — Sospechar</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-action">Confirmar con clearance de creatinina (ClCr) medido<br>en orina de 4–8 hs</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-q">¿ClCr medido &gt;130 ml/min/1,73 m²?</div>
+        <div class="arr">↓</div>
+        <div class="branch b2">
+          <div class="branch-col">
+            <div class="branch-label">SÍ — Riñón hiperfiltrante confirmado</div>
+            <div class="arr">↓</div>
+            <div class="nd nd-warn">
+              Aumentar dosis
+              <small>40–45 mg/kg/día<br>Preferir infusión continua<br>Si intermitente: c/6–8 hs</small>
+            </div>
+            <div class="arr">↓</div>
+            <div class="nd nd-action">Vancocinemia c/24–48 hs<br><small>Monitorear creatinina frecuente</small></div>
+            <div class="arr">↓</div>
+            <div class="nd nd-q">¿Se alcanza concentración sérica en estado estacionario (Css) 20–25 mg/L<br>(continua) o valle 15–20 mg/L<br>(intermitente)?</div>
+            <div class="arr">↓</div>
+            <div class="branch b2">
+              <div class="branch-col">
+                <div class="branch-label">SÍ</div>
+                <div class="arr">↓</div>
+                <div class="nd nd-ok">Continuar · c/48 hs</div>
+              </div>
+              <div class="branch-col">
+                <div class="branch-label">NO (neumonía)</div>
+                <div class="arr">↓</div>
+                <div class="nd nd-amber">Considerar<br>Linezolid 600 mg c/12 hs<br><small>[42]</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="branch-col">
+            <div class="branch-label">NO — ClCr ≤130</div>
+            <div class="arr">↓</div>
+            <div class="nd nd-ok">No es riñón hiperfiltrante<br><small>Buscar otra causa<br>de nivel bajo</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="branch-col">
+        <div class="branch-label">🟢 NO — Sin sospecha</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-ok">Dosificación estándar<br><small>Continuar según Algoritmo 2</small></div>
+      </div>
+    </div>
+
+    <div class="arr" style="margin-top:10px">↓</div>
+    <div class="nd nd-warn">
+      ⚠️ Riesgo paradójico: monitoreo continuo
+      <small>Si la función renal se normaliza → reducir dosis inmediatamente · Riesgo de injuria renal aguda (IRA) por acumulación</small>
+    </div>
+
+  </div>
+  <div class="ref-note">Referencias: [40] Tesfamariam NS et al. 2024 · [41] Yi Y et al. 2024 · [42] Frontiers Pharmacol. 2023 · [44] Omnicuris 2024</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ALGORITMO 5 — HEMODIÁLISIS
+══════════════════════════════════════════ -->
+<div class="panel" id="p4">
+  <div class="alg-title">
+    <div class="alg-num">5</div>
+    <h2>Hemodiálisis intermitente</h2>
+    <p>Dosificación según vancocinemia pre-diálisis y conducta post-HD</p>
+  </div>
+  <div class="flow">
+
+    <div class="nd nd-start">Indicación de vancomicina en paciente en hemodiálisis (HD) intermitente</div>
+    <div class="arr">↓</div>
+
+    <div class="nd nd-warn">
+      Dosis de carga: 20–25 mg/kg endovenosa (EV) · máximo 2 g
+      <small>Peso corporal real · No ajustar por diálisis</small>
+    </div>
+    <div class="arr">↓</div>
+
+    <div class="nd nd-action">
+      Esquema de mantenimiento
+      <small>7,5 mg/kg/día · mismo horario todos los días · El día de diálisis: POST-diálisis · Indicar vancocinemia por la noche (así ya se realizó la diálisis si correspondía)</small>
+    </div>
+    <div class="arr">↓</div>
+
+    <div class="nd nd-action">
+      Obtener vancocinemia PRE-diálisis
+      <small>Objetivo valle: 15–20 mg/L</small>
+    </div>
+    <div class="arr">↓</div>
+
+    <div class="nd nd-q">¿Vancocinemia pre-HD?</div>
+    <div class="arr">↓</div>
+
+    <div class="branch b5">
+      <div class="branch-col">
+        <div class="branch-label" style="background:#fdf0f0;color:var(--red);border-color:var(--red)">&lt;10 mg/L</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-warn" style="min-width:0">15 mg/kg<br>post-HD</div>
+      </div>
+      <div class="branch-col">
+        <div class="branch-label" style="background:#fff6e0;color:var(--amber);border-color:var(--amber)">10–15 mg/L</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-amber" style="min-width:0">500–750 mg<br>o 7,5–10 mg/kg<br>post-HD</div>
+      </div>
+      <div class="branch-col">
+        <div class="branch-label" style="background:#eaf5ee;color:var(--green);border-color:var(--green)">15–20 mg/L</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-ok" style="min-width:0">250–500 mg<br>o 5 mg/kg<br>post-HD</div>
+      </div>
+      <div class="branch-col">
+        <div class="branch-label" style="background:var(--amber-pale);color:var(--amber);border-color:var(--amber)">20–25 mg/L</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-amber" style="min-width:0">Saltear dosis<br>o 250 mg /<br>2,5 mg/kg<br><small>Control 4–6 hs post-próxima HD</small></div>
+      </div>
+      <div class="branch-col">
+        <div class="branch-label" style="background:var(--red-pale);color:var(--red);border-color:var(--red)">&gt;25 mg/L</div>
+        <div class="arr">↓</div>
+        <div class="nd nd-warn" style="min-width:0">No administrar<br>hasta niveles<br>en rango<br><small>Control 4–6 hs post-próxima HD, redosar si &lt;20</small></div>
+      </div>
+    </div>
+
+    <div class="arr" style="margin-top:10px">↓</div>
+    <div class="nd nd-action">
+      Repetir vancocinemia pre-HD en cada sesión
+      <small>Ajustar dosis según tabla de arriba · Objetivo sostenido: 15–20 mg/L</small>
+    </div>
+
+  </div>
+  <div class="ref-note">Referencias: [1] Rybak MJ et al. ASHP/IDSA 2020</div>
+</div>
+
+
+  </div>
+</div>
+
+<div class="footer">
+  Documento de uso institucional · Clínica Zabala · PROA | Infectología · Validar con infectología y farmacia clínica local · Versión octubre 2026
+</div>
+
+<script>
+// ── iOS Safari fix: usar style.display directo en lugar de classList ──
+// classList.toggle con display:none/block a veces no dispara en iframe iOS
+
+function showSection(id, el) {
+  // Ocultar todas las secciones
+  document.querySelectorAll('.section').forEach(function(s) {
+    s.style.display = 'none';
+    s.classList.remove('active');
+  });
+  // Desactivar todos los tabs principales
+  document.querySelectorAll('.main-tab').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  // Mostrar la sección seleccionada
+  var sec = document.getElementById('sec-' + id);
+  if (sec) { sec.style.display = 'block'; sec.classList.add('active'); }
+  if (el) el.classList.add('active');
+  // Si cambia a algoritmos, asegurar que el panel actual esté visible
+  if (id === 'algoritmos') showPanel(currentPanel);
+}
+
+// ── Tabs de algoritmos ──
+var currentPanel = 0;
+function showPanel(i) {
+  currentPanel = i;
+  document.querySelectorAll('.panel').forEach(function(p, idx) {
+    if (idx === i) { p.style.display = 'block'; p.classList.add('active'); }
+    else           { p.style.display = 'none';  p.classList.remove('active'); }
+  });
+  document.querySelectorAll('.tab-btn').forEach(function(b, idx) {
+    if (idx === i) b.classList.add('active');
+    else           b.classList.remove('active');
+  });
+}
+// Alias para compatibilidad con onclick="show(n)" existentes
+function show(i) { showPanel(i); }
+
+// ── Wire-up robusto: click + touchstart + touchend para iOS iframe ──
+document.addEventListener('DOMContentLoaded', function() {
+
+  function wireTab(btn, action) {
+    // touchstart: marca que el toque empezó en este elemento
+    btn.addEventListener('touchstart', function(e) {
+      btn._touching = true;
+    }, {passive: true});
+
+    // touchend: ejecuta la acción
+    btn.addEventListener('touchend', function(e) {
+      if (btn._touching) {
+        btn._touching = false;
+        e.preventDefault();
+        action();
+      }
+    }, {passive: false});
+
+    // touchmove/touchcancel: cancela si el usuario estaba scrolleando
+    btn.addEventListener('touchmove',   function() { btn._touching = false; }, {passive: true});
+    btn.addEventListener('touchcancel', function() { btn._touching = false; }, {passive: true});
+  }
+
+  // Tabs principales (Guía / Algoritmos)
+  document.querySelectorAll('.main-tab').forEach(function(btn) {
+    var match = btn.getAttribute('onclick').match(/showSection\('(\w+)'/);
+    if (match) {
+      var sectionId = match[1];
+      wireTab(btn, function() { showSection(sectionId, btn); });
+    }
+  });
+
+  // Tabs de algoritmos
+  document.querySelectorAll('.tab-btn').forEach(function(btn, idx) {
+    (function(i) {
+      wireTab(btn, function() { showPanel(i); });
+    })(idx);
+  });
+
+  // Estado inicial: asegurar que la sección guía esté visible
+  var secGuia = document.getElementById('sec-guia');
+  if (secGuia) secGuia.style.display = 'block';
+});
+</script>
+</body>
+</html>
+</body></html>

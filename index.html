@@ -1,4 +1,45 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html>
+<!--
+  DOCUMENTO CONTROLADO — PROA | Infectología — Clínica Zabala
+  Versión: Diciembre 2026
+  ID único: VANCO-2026-12-202341B5B3DC42A8
+  Fecha de publicación oficial: 2026-12-03
+  Este identificador permite verificar la autenticidad de este documento.
+  Cualquier copia sin este bloque intacto puede ser una versión no autorizada.
+--><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* ── Calculadora ClCr ── */
+.calc-box {
+  background: #f0f7ff;
+  border: 1.5px solid #3a85c8;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 10px 0 6px;
+  font-size: 12.5px;
+  max-width: 480px;
+  width: 100%;
+}
+.calc-box h4 { margin: 0 0 8px; color: #1a3a5c; font-size: 13px; }
+.calc-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; align-items: flex-end; }
+.calc-field { display: flex; flex-direction: column; gap: 3px; }
+.calc-field label { font-size: 11px; color: #445; font-weight: 600; }
+.calc-field input, .calc-field select {
+  width: 80px; padding: 5px 7px; border: 1px solid #aac;
+  border-radius: 6px; font-size: 13px; font-family: inherit;
+}
+.calc-field select { width: 90px; }
+.calc-btn {
+  padding: 7px 16px; background: #1a3a5c; color: #fff;
+  border: none; border-radius: 7px; font-size: 12px; font-weight: 700;
+  cursor: pointer; touch-action: manipulation; align-self: flex-end;
+}
+.calc-result {
+  margin-top: 6px; padding: 7px 10px; border-radius: 7px;
+  font-size: 13px; font-weight: 700; display: none;
+  background: #e8f4e8; border: 1.5px solid #2e7d32; color: #1b5e20;
+}
+.dose-row { transition: box-shadow .3s; border-radius: 5px; }
+.dose-row.highlighted { box-shadow: 0 0 0 4px #d32f2f, 0 0 14px rgba(211,47,47,0.55) !important; outline: none; }
+</style></head><body>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -103,15 +144,16 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
   background: #fff;
   border-radius: 10px;
   overflow: hidden;
-  width: 180px;
-  height: 90px;
+  width: 200px;
+  height: 76px;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 6px 10px;
+  box-sizing: border-box;
 }
 .inst-logo-img-wrap img {
-  /* Scale up to crop the internal white padding from the PNG */
-  width: 260px;
+  width: 100%;
   height: auto;
   display: block;
   margin: 0 auto;
@@ -191,11 +233,13 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
     height: 1px;
   }
   .inst-logo-img-wrap {
-    width: 160px;
-    height: 80px;
+    width: 180px;
+    height: 68px;
+    padding: 4px 8px;
+    box-sizing: border-box;
   }
   .inst-logo-img-wrap img {
-    width: 230px;
+    width: 100%;
   }
   .inst-title { text-align: center; min-width: unset; }
   .inst-title h1 { font-size: 17px; }
@@ -383,7 +427,7 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
   <div class="inst-top">
     <div class="inst-logo">
       <div class="inst-logo-img-wrap">
-        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAADSCAIAAADooc0lAAAQAElEQVR4AeydV3RbV5amiZxBEsw5BzFTojKVLNntIFmSs901rnmYUPMwtaZf5qX7YcJbz+o1070mrqkJ1dVdVV22y5ZsWdmKlEQFShTFnEGAAEiQIIic+wdh0RCIRBEiAGLDx1cX9+6zzz7fwfnvCSTI9NCLCBABIrBOAsw0ehEBIkAE1kmAhGOdwMicCBCBtDQSDvoUEIEYE0gFdyQcqdDKVEciEGMCJBwxBkruiEAqECDhSIVWpjoSgRgTIOGIMVByF54A3d0aBEg4tkY7Ui2IwKYSIOHYVNxUGBHYGgRIOLZGO1ItiMCmEiDh2FTc4Quju0QgWQiQcCRLS1GcRCCBCJBwJFBjUChEIFkIkHAkS0tRnEQggQgkjXAkEDMKhQikPAESjpT/CBAAIrB+AiQc62dGOYhAyhMg4Uj5jwABSFkCG6g4CccG4FFWIpCqBEg4UrXlqd5EYAMESDg2AI+yEoFUJUDCkaotT/UOT4DuhiVAwhEWD90kAkQgGAESjmBU6BoRIAJhCZBwhMVDN4kAEQhGgIQjGBW6Fp4A3U15AiQcKf8RIABEYP0ESDjWz4xyEIGUJ0DCkfIfAQJABNZPgIRj/czC56C7RCAFCJBwpEAjUxWJQKwJkHDEmij5IwIpQICEIwUamapIBGJNYHOFI9bRkz8iQATiQoCEIy7YqVAikNwESDiSu/0oeiIQFwIkHHHBToUSgVgRiI8fEo74cKdSiUBSEyDhSOrmo+CJQHwIkHDEhzuVSgSSmgAJR1I3HwUfngDdfVUESDheFVnySwS2MAESji3cuFQ1IvCqCJBwvCqy5JcIbGECJBxbuHHDV43uEoGXJ0DC8fLsKCcRSFkCJBwp2/RUcSLw8gRIOF6eHeUkAilLgIQjaNPTRSJABMIRIOEIR4fuEQEiEJQACUdQLHSRCBCBcARIOMLRoXtEgAgEJfASwhHUD10kAkQghQiQcKRQY1NViUCsCJBwxIok+SECKUSAhCOFGpuqmrAEki4wEo6kazIKmAjEnwAJR/zbgCIgAklHgIQj6ZqMAiYC8SdAwhH/NqAIwhOguwlIgIQjARuFQiICiU6AhCPRW4jiIwIJSICEIwEbhUIiAolOgIQj0VsofHx0lwjEhQAJR1ywU6FEILkJkHAkd/tR9EQgLgRIOOKCnQolAslNYCsLR3K3DEVPBBKYAAlHAjcOhUYEEpUACUeitgzFRQQSmAAJRwI3DoVGBBKNwPN4SDiek6B/iQARiJoACUfUqMiQCBCB5wRIOJ6ToH+JABGImgAJR9SoyJAIhCeQSndJOFKptamuRCBGBEg4YgSS3BCBVCJAwpFKrU11JQIxIkDCESOQ5CY8Abq7tQiQcGyt9qTaEIFNIUDCsSmYqRAisLUIkHBE154ej8ft9tgd0SanM83tiejag5fDGb1PxBCVT4/H5XI5X3y5nC63240CkVwrL5yE8oZbKyYunMDG7Xb7v8WVgOQzcLtW/Ls9KNl37m/ms8Et/7Qalb+lx+OBMcxw9HgiY/TPS+ebQ4CEIyrOHofTPiZf/N9fzP/lr6JJy19fdcwv4OMf3rtrUa//6pL2P/86Gp/6P162TyrCO8Rdh8OhUWvu3rpz7pvvzn75jS/h/M6trqmJSYvZsqBd6HvS9+TRE5vNBvugaUmn63/67PHDHtjDYHJ8sutG19PHT+EcbwMSuvfwwBAMBgcGYYDSf7h0deDZgMlk8rfE9Qf37p8/e+7sV2d+jOrMd103b09PTkOV/C1tVttQ/+Dl7y8ODQyZzWb/W3SeIARIOKJqCAiHQ6kxnLuu/4fvo0m6X3+t/8MFp2re43SFKsChUBu+ubr0mzNLv/8uGp/mWw/hMJQ33/Vl/fJAX/+lcxdv/nATJ2qVen5eq5Ar0A8fdj98eO8BVAM26OePuh9YLVZfrrVHo8E4MjTy8O4DX7/VqNSwv3Pz9uTYhN1mX2s/I5/p7+2bmZp2Opw6ne7Jg57+p30L8wuwxJAB6oOir5y/3HXjNrQAUWm1C8gy3D/U3XXv/p17DvsLPo1G4/2797tudHVdvy2fnIYTSolGgIQjuhbxeNwWK/qtY0YdTTLfe7L89WVr/6gnWDdDkW6TxdIzoPu7s5b7fY5JZTQ+nVqdxxpyjODxePC0Hx8dv3391uMHPTwet6qmuqm1uaWtpbG1qbquJjcvh8lketK8ZrrFReWMAnMBRBI04ZZet6SYmXHYHTCwWixzmjmoD/r5glaL+QUu/pQ8HovJrNfrzSazNwy7HdqhUWsMywbYYFwzPDiMMcjgswEWi1VTW9OMqNpbGpsba+pqcvJyGQx8CBmw9CXUQjuvHRkcXtbrkQWDHVyBW99dOiYIAbRZgkSytcJwulwLS/bhyVDC4ZxftD4dtj4dQj+OSc3RtdDfnjx6PDYyVlpRduqj99794OT+Q5279+85fOzIqQ9Of/yzT94+dbywqPDlioPoYAbR29M7NDCMEUGUTtwu96J28cbVa7NKZW197fFTJ068d3Lfwf279u4+8sbRdz849enPPzv+3gm+gL/q0LC8PD0xBbmpqK5ksZhzao1uYXH1Lp0kCIGEF44E4fQSYeDhHm5hDz3dE80CapQlY5mgv/eZfHIqLz+38/CBwuJCHo/HYrHQ4Vl4sVlsDkcgEOA0SocBZnw+PzcvVygWdnfdnZmewSggwCDoW7PFPD05pVLOFhYVtXW0l1WWs9gI4XlULBaXy0VUDAbDlx1QFhcWoX1SqfTI60dLykpUs6rR4VEso/gM6JggBEg4EqQhNhoGupZSoXS53NW1tZgF8Hl8BuPH3rjqmrHyWn27rhM2h51fVHDg8EHDsuH+3W45lh6i2O4wGUxYkXU5XXsP7MPUicPhBBS6EtFPcWKKpJ1fUM+qyqsqCgrzS8rLcGVmWg5BCchIb+NLgIQjvvxjVjq6FhYF8PQuKCoQCAUM5k+9MSZloIcLRaKa+tq6hnrF9Ex/Xz8WMlBoeOdWq0U7pxVLJQWFBSKxKLwx7mJWopxRuJzO2vo6kURcUVUhkUpUStWsctaJHW5YUEoMAiQcidEOG4sC85TlJe/apFgqlmXJNuYsZG5MMDJlmbv27U7PSB8dGnnW24cJS3jtcDlddrtdJBJxeTxMmkK6fn5DPatSKWalGekl5SWYHJWUlebn5xsMhqmxSZT13Ir+3SCBGGQn4YgBxLi7gHDoFnXYKBUKhWKJGKODVxQSh8uprq1u3dGGxctH9x8p5RgdhNxv9sWAYNgcDpMRYQQEAcKYYlapQkVKSksyMzPYbHZWdlZBcSEWRcZHx7A0CxufTzrGnQAJR9ybIAYBMNIYeJ4z8A8Dr1fbpujG7R3tDU0Net3Sreu3lnQ6LK/EoA5paUu6JSyFOl3OwuIiq9WGxRQkSCFfIMCmLO5CH2NSEDnZOIFX+yHbeHzkIRoCTBZTLJXgwW40GLHS8UqfzFAmiVSKQUd1XfXI4PCTR09QaMh1UgbELM3jjvzj9263e2JsQqNSO+z2Oc1cd9e9rhu3kSAZTrvDYjbjJMxPrEVDiWxiSICEI4Yw4+YKww0sInI47OXlZTyZX3UcKA6DgvrGbUKREBOWGbkC84ighWK6gaUKvX454gqF2+WeGB3TzmsdDuesQjk6PAJVQsJaqcVqsTscA0+fmV78GfagJW74IjmIigAJR1SYEtyIwWBwOdzCoiIsE2BT1mK2vNJBB2jweLyKyoqde3aZTab7d+7NqTW4uDbxBfzsnByL2TwxOo7Fi7UGvisIW61SIXIsvu47uP/ga4c6Dx/cf/gA0sGjhzsPHaiqqdKoNZgWOR1OXxY6xpcACUd8+cesdCw9NLY25+bmKuQK7HcYjUYM/mPmPZijjMzM5raWypqq8dHxmWm51WJZayUWizCjkckysX2LjRijwftD6GvNHHbHxPjEonahqLho974923ft2OGf9nQ0NDViOXZ6YgpDqrXZ6crmEyDhiI45i8mSiFlZGXiyR5ch1laYHoiETCE/lF8sc9Q31je3t7hdrutXrj170iefkmOxYEG7gOOMfGZ6cgpHs8ns84C5A/Y+oTIBCdMEdG935EWJNJQoy5Lt3r8HsyT9kh4rHT7P/kfhyo9+tHW0G/TLvT1PnnqjmsZCBqYkapVaIZ/BygXixBwEQxLs3eYV5Ofk5mAA5e9ELBaXlJdi8DLUP7Qwr/W/RefxIkDCERV5Bp/Hb6iSvHmQW1PGEAoYPG4UicNgsUJ6R+dgs+E2Cj9chpDPKc4TtG/jlBeHcgh/HA6npb11x+6OZb3+2z+e/er3X1y5cPn29ZtXzl/68rd/+N2vf/vdH89CFzA24fJ4EI4rF66c/eqbF9OZ78+cwwgCKw6wEQh+/EEyNoeDpQouj+td6vSLgMPllJSV7D2wHx1bIBTgbRojDf6Rkcfns1jeT5dIJNp3sLNj787FhcVzX3/7+7/93YVvz9+4cv382XNf/f7Lv/+/vznz5de4pZlVY92kqKSIzWGnvfjCQklWlqyyutJgMBiNJrfb/eJ9ehcHAt6mjUOxyVYkuiUzQ5LxT97N+NMT4iO7BNsbIiZeYw07LzuNHVw7oBecwhxoQUQ/MBDuacv6s38qefsQO1cWhhyCxMMf+x3vf/pRx+6dXC53XjOH5/n83DyTwUSfrGuoT89Ml6ZL67bVdezeVVxSnJef/2LKk2VlsVgsPN5r6mrad24XCoUosaCwoKmtuaq2Gn0Yb1cTShQIBB27OzoPH+jYs6usvJzD5mTKZNt3dWxr3Ia5DCyZTKZILNp/sPPYW683tjbx+Lwl3ZJSodDr9DAuqyjb1tiAUJvaWnbt31NUXAyfyOWfcEUkFrdub2tqbcbaCuYs/nfpPC4ESDiixY7hAytXJj15NPvf/rPcf/+vI6bsP/u5cP/2UJMLVma6+Oje3H8X2Y+3oD//hfTtQ5yiPAabHT5c9NL09PT6hvoDRw4cP33inVMn3nr3HRxPvP/ua28ca+/Ynp7hfTW2NB06drjz8IH9hzoDEtYmSyvKsnOztzU17Nq3RyjyCkdRSfH2nTvgdu1wACVCF9p2tO87uK+iphIGWTlZe/bvaW5rkWX/KHOwgaLVN2x77fXX3n3v5DunT7x98vjx9959++Q7R988hhWN3PxcZGloapBmSINWEHpRXVuz98A+DHCwDBzUhi5uJgESjnXQxqMPvVfQWi/c1RIxwYxTkBOqqzN5XE5xvnBXc0Q/MBDsaGTnZUW5vILxAmYNOXm5FVWV1bXVvlRZXYURB/YsuHjxuBmZGfkF+fmFwZNUKsU4Ij0jPTsn2zfEgHzIsmTS9HRIwFpewAKHObm5EokEBujk2bk5KAsn/sbQl/zCgorqn6Iqr6rA9ASeMa5BFmm6FLMt/yyr50wWUywR5+blQoBYIQZxq8Z0sgkESDhiBZn8EIEUIkDCkUKNTVUlArEiQMIRK5Jx9uNZ+epAq9VqieJlEYPEaQAAEABJREFUs1qdTieyBASNK9izsNvt8GK32XGOKwE2vrfIbrPawhRltVjhx+VyhfLg8wMDWCJhlwfF+S4GHLHFg2Acdkd4VwG5/N8iI/wjWvBBiXjrf5fOX4IACcdLQEvELOh105PTj7of3rl5J2LqedijUs661nyRMnqU0Whc+W7R7sF+79eU40rQ2s6pNY8f9dy9FbKs+3e7RwaHdYs6dPtQTnBdO6d92P0AxhOj4xazGVfWFresXx58NjA+NoaeH9RgbZaAKxAm+dQ0on147wG2fr0VD/nbNQFZ6W1wApsjHMHLpqsxJADhGB8Zu3Oz69qlqxFT9+17M/IZp9P7RcT+MaBHDfYN3Prh5pULl8+fOXfx2/OGlS8c9rfxnc8qZ7u77oUp6Mr5y2e/PPPl3//hh0tX9Ut6hOfL6H/Exur46Njl7y96jb8609vTC0t/A9/5kk53/959BPP0ca9Bv+y7uK6jdl4L54j28vlLX/72i5GhEZs95Nc+r8tzyhqTcGydpudwOdhPwQ5I0MTj86AC6lmVckaxoF1I8+C/F+qOh7nVZsVwA/1KIZ8ZHR7tedAzPTmFx/ULditvzEaTRqVRz6oxCsDuydoSMZdRKhQ9Dx/dvdXV9/ipyfjC31hZ8ZE2p9KgFPmUfGZaPjQwiKHHrELpu+V/hL5oVGpYPu3pXVh4mS8uRpUHnvYr5Ar55HTvo8cjQ8N63ZJ/EXS+XgIkHOsllqD22IXFzuu+g52vvXF0bTp09HDbjnbsZTKYDL6Aj33NgqIC31bran1cTteidlGpUJpNJmzHisRiCM3wwLDBEPIhz+VxK6oq9h8OUmjnkQM19bXYXp1VzGImol9aWi1o9UQOxZiYQhgZmZlMBhMjJoyDsJyxauB/grUJlVJlMhr9L0Y8hxpazBbooFKhACLs+GLsMzk2oVEF/628iA7JwEeAhMPHIbqjx+PSGxxKjV0+GzHBzLVs9LiC/3y0x+l0LS1HdOIzcMyoXQaTxxXuu7aYTGZxaUnr9tade3YFpI49OxuaG3k8rsVsdrvcxSXFrTvaiktK0GP9q22z27DQoF/SY2xSUl5aU1/jdrsmJyaW9cvobP6Wq+fQhcLiIkjSzjWFvv7WGwdfO1RaVupwOqcmJuEEPX81I/qzdxwxq9JoNJKVb/eAqBkNRrVSpdVqcXfVcoMnHrdnVqlUq9RYW82UZYIDdHNifEKpUDqT/EtMN0hmg9mZG8yfOtnxEXSZzIbvb87/5a80f/5fIibtX/0/861H7mC/MwporkW98fIdzV/8dUQ/XoP/+N9M17pdWp0n7K9pQDvwUGWxWQEJ3R5rmXdu3UXvlaRLG1qaWre3sTlsBoOBSHwJfdVqtmAMbzQYikqKoQU1dTUeT9rMlBwPZ2xG+MzWHBmhCoWmZOfkFJUWM5kMjGXmNXMmv9kKQsIoAIMRm8WaIcvo2NVRWl4OwcKV6clY/uk2qNXE6ASqj7FGY2tzx56dYonEbDLNaeawSopar6kRXYiKAAlHVJhg5DGZl/9wUffrbwzfXjNdvx8xme89sc/MpoX4/gi31WafVER04jMwXurS/qf/Y7h4G3KDSNabsBJx+/qtOZXa5XZhSIKExzuD8ZNqwCH6tk63JPf+dry1pKy0sbUJPVkiFWMXEwsQugUdbNabsOCSnp7OSPP+x+Pz/Qc4GPjIJ6cXtNr0jPSa2pq8gvzmtuaMjAylUjk9MRWr/uxxeyB5UxNTWByVZckaWxoxPkLi8fiQrYnRsVgVtF4yW8CehCOqRnRjHD8ytfzdNVvfCHqv22CKnIwWj90RuAK5WhqeuTZ7ZCe+gpYM1sFxy4M+x3SQtcNVl0FPFrQLA8/6B/r68eytqKpsbm0pKCrEMCHAGLuwmPmbDCaRWFRYVJiXl5cpyyivqmSx2SODIxjqB9hH89ZkNOKpzmAwRCIRBILH4/lyobuiP4+NjM3PzWN1o7KmSiQRVdfVYDRkMZk1KjWUDtH6jDdydDgdWG3FYMfhcGblZGMNSCKV1NRVp2dINSrN5PgU1lMQzEaKSNm8zJSt+foqjs+gRuuYVLiff5/F+rJv3Nrpcmp1Ll3Idcq1JaBL2O328ZHR3kdP9Hq9NCN99/49ldWVWPhca7yyDjrkdDqwUJKbn4tZA4b09Q31PC4XfU+lnDX5TTTWZl97BdOiqfGpyfFJJouFAQV6LCZQPjOMYrC5A58ILycvp7yqgsfl5eTmYL1WIBRC6cZGRmHjM365oy8X/EOelpZ0mKcUFhVBpCBe1bU1mTKZ2WxGDFCumCiUr7iUOpJwbNnmhnCgcz593Dc2PIqeWbetrr1juyw7a22F0UsXFxamJqcwg8BWCPowbDDRKK+skEil6H7QjqCDDqwvYhaAjVJs4gakngePnvQ8nlNrVuYITZAh+PQlm802NDC0vGzARAbrKXn5edAUbNBUVlfl5ecu6XTYD7bbbIjfZ/9yR2TH+AUaBE0sKi4qqyyHH0yXMODKzcvjcrmo8vjoOOqO65TWS4CEY73EksMeMyGzyXz/7v3hgUFEnJuft+9QJx68OF+blrC6MSU3GY1cHreyujJz5U86YZ01IzOjtLxUKBJiD0I+NQ2fATMvi9n88N6D3/zq//+vv/kfq+l//vV//69/9Tf/8Le/6+99xln5OyxtO9okEomv3JX+bIGWYRUWo5vSijLfdcyesLaSnZuDsGemppd0+g2OBaB3GFBgm8Zhd2Bdo6SsBAVh3sTjccurynPzoFD60aFhm3WjCgW3KZhIOLZgo6Nzoj886+0bejao0+kwHdi5d1dJaQkes2trC2OsAoyPjKHrllWUQzU4HA7MvH2Mz6vdVge5wR6EYuWrzAN+agxZxBJxTl4uJiOrCW+xrwMPuIvn+eysCsuTJtOP39yF4YZGrdGovfujGG74+jOMUVxRSRGuYLZiNJpGh0asFiuuv3SCAI0MjVgslgxZZn5hPkQQRcAb9oFq6mqLS4sxW0GldIs6LAzjOqV1ESDhWBeu5DDGDAITeOykYKSAHYSqmmoIBwYOvp4TUAcYYxMUwsHhcGq31WJosGrG4/HqG7bJsrKcdgcmHYoZRUAf4wv4TS1NJz849fHPPllNn37+2b/85S/+xS//1TunTxSXlqgUykvfX8TMZUnn/Rkwk9GE4YbFbMGkCf1ZKpX64kGh0DXMKYrRpY2mvt4+aI3v1ssdTUbj8MCQ3WbHhCu/IB8DKJ8fFAQlhbrxeFyMelBxizXI1yz7jOkYigAJRygySXwds/oH9+5jcgFRqK2v3blnV1a29wsBg1ZpUbuA9Quj0Yithzn1XHfXvR8uXvWlG1eu9zx8ZDR4f1hzYV6LUQAc+jvByALP89LysorqytWEXZKG5saW9pZde3c3tTaj6+LB3vfkqXZuHnnRV9GfMSDC+cTYxM2rN3xl+Y6jwyO4hVkGVmcQGE5g9hLJZDRB5lAvDHlQYv/TZz7/OF679MPta7dmlbNY7zCbLcODQ1gKeYkiUjwLCcdW+wBAAsZHx7CTgqd6Xn5ec3tLzbZaPGZD1VM+JVfOKHDXZrMOPBu4cfX65fOXVhO6GSYyWN3AeAFuzWYzzmEcMeEJjwc71CRTlslIS4NqoDMju2pWjU4LRYAe9T3uXS3Id9Jz/9GcZg5FmIxG7MhAASMWFNQAExCoEmYrUDoMu7rvdPv8rx5HB4ex9mG32WamZxa0C4gnqB+6GIoACUcoMkl5Hf0Ej/d7t++hM2BhsqW9tba+DvuvQYUDqxuwn5yYRBYWmy0Si7EqkeZd//SsHtHnRRIxn8/HYoF6Vo1ejSxRooF2YCZSUFzEXlk0QS7tnHfYYrNacQtTJ0S4WpDvBNsrfD4PxaFXY5iwuLCAXOtNHrcHGSfHJtxuF18g4PN4LBY+5z9VCmVhGZgvFMAztAlLMDjinFL0BAA0euOtb5nUNYQQLGoXB/r6n/U+RUUqq6tat7diHQHnQRMe7HgyY0CBxzvWDjsPHfjws48++fyzF9LPP/vwsw/rG7exWCyzyYRZhjXED9EHLYLBSGMxmVCfNAYD4S0sLMgnp9LS0rJzc954509eKOh5uW+eeKuqtiqNkYaxAMKLXqfg1pesNqsKK7Ljk4i5rqEOSy1BCzp89IhYKnE5nZitYFqE8HzZ6RgNARKOaCglgQ0+9zar7fGjngd3u50OZ0Zm5mtvHC2tKMNMPlT0MBvoG5jXzCGvLEu2p3Mv1ibqG+r9U11DfWNrc33TtryCPIz8RwaHzdH9fUn4hDAhy5xGg41VrETaHXaVYlY+LcewoqKqsm5bvX9Bq+fNbS1Nrc1YqTWbzZNjk1h2CRV/qOvIgl1YKA6fL9ixqwPDrlXn/ifbmrbV1NZAobB2gyygEcohXV9LgIRjLZOkvOJ2ubH7OAghmNNKpJLdnXvKqyr4fH6YyqBrDfUPYPogTU/HtmhWTpZAKMA8wT/Bg0AgwPJnSVkpFhrn1BqsiUAOwrj13Vpa1PX29N69fReTJkwSCouLoGvY68FaKTZ6mlqbsnOy/QtaPcduS3lVpUQqxThlZlo+p5nzOYz+KJ+cxvoIFBM1QuTpGemrzv1PsLECWeSwOVgMmlUqMRqKvgiyJOF4NZ8BFpOVLuaWFKZx2EELYGVIeVWl3OrStFh82T+e7di8fPq4d2pyCmNvKMKsQokdhG+/OnPmi6/Xpu/PnOu+cw8PfwzpzRZLTm52VU0VHvIMBnprkHgLCgtKykuZmK14RwHjhud/AtZmtQ71D1749vuAIr754utzZ767euEyNlMQTGFRIcYyWA2F6LA57Ozc7JKyEohUkJLS0hAG9oAqqyu5PJ5yRqFSKm02OxZeUMclne7Ora6Asnxvz375zdWLV7AKo1/SK2ZmNGoN/FdUVUrTpZiwBC1ILBZjRJaemcFkMSE0szPr/j2goG5T5CIz+nqmtCWDweBymZlSVlZGNIlXWyE82MFrqWXyf/zNrgB6EA7Bzmbp6dd5teWsHFk0PlkSEeP5KmOAN3QqbKZo5+fdTpdEImEymMP9QzevXr964UrQdPOHG08ePp4an0jzeGBfUl5aUV0VqoOhLHS/4uLiouIigUCoUWksZjObwxGJRRwuB/2t6/rtgFJ+uHDlflc3xgssFrOqphrDn4qqCpvVZjKasnNyqmtrpOnpLFbwv3GH4oRCIYQG8uFyupZ0eqytQAWEIhHePnvcF1DWj28vXrl17ebw4DB2YaFQHDY7JzcHSzMCAR8OgyYEn52dBcWUyWSQJIyMMKUKakkX1xIg4VjLJNgVFouTKxN27hC/sT+alPH5Sdk//4hbVsgIPaDgVpVk/vx0+qfHJe8cisYnv72BlZ0ZLDjvNYgFHrAt21ujSY0tTcWlpSw2u6q2ZvvO7XiLjVsmM9yHIb+woPPIgcbWJmlGOpPJQq/GOL9le1uY4to6tu872InFzgNHDvL5ggxZBpYq2zvaW9pb+JSNiIIAAAWDSURBVKH7c1paGo/Pq6yuam5rhnNZlozNYVfX1bS0teBtqISVkfKKcqPBYFw2YDkGZs3trdW11dznv5ILt2uTSCzu2Luzfed2FCeRiiEcWJpZa0ZX1hII91lZa52yVxg8Dq+uIufffJ73H34ZTcr47DinOI+BhyqDEQoag8lk52Vlfn4y9y9+EaVPXs2Pv9kR4BNPb4z/j7157KOffRJNOvXhqcPHDmMb5dSHp09//H5TazMzrGqgOKwX7D/Y+f4nH7z38fuFxYUV1ZVvHn/roz/9OExxMH797TdWHvsCkViExVcYv33ynSr0Zy4XPkMlVCcnL+etd9+B/YEjBxDe0TePvf/ph3gbJr33yQeHjx3BRtLRP3kdZsfeeh2bwQxGSP4oncfj1dXXHz/9LuzbdrRzOBwGI5w9slDyESDh8HGIcGTgxeOyZBnsHFk0iZUu8f7xR0aETyHGI7BkZ0ftk+v9LZK1sTIYKM37gxjSdGk0CUuP6MlCkVAilcCeH3YN1Vccm82GPYyR0MG4XK5YIsZ5+CQWi9E5oUpImIDAWCyRIC8C9rkNesRdFCeWeP0LRSKEJxZ7z5E9fEKl+AIBjjBDFiaLCVdBi/BdZDAZXB5X4oMgEDAYEdrLlyuWx6T1RcKRtE1HgROB+BEg4YgfeyqZCCQtARKOpG06CpwIxI8ACUf82FPJ4QnQ3QQmQMKRwI1DoRGBRCVAwpGoLUNxEYEEJkDCkcCNQ6ERgUQlQMKRqC0TPi66SwTiSoCEI674qXAikJwESDiSs90oaiIQVwIkHHHFT4UTgeQksBWFIzlbgqImAklEgIQjiRqLQiUCiUKAhCNRWoLiIAJJRICEI4kai0IlAvEiEFguCUcgEXpPBIhARAIkHBERkQERIAKBBEg4AonQeyJABCISIOGIiIgMiEB4Aql4l4QjFVud6kwENkiAhGODACk7EUhFAiQcqdjqVGcisEECJBwbBEjZwxOgu1uTAAnH1mxXqhUReKUESDheKV5yTgS2JgESjq3ZrlQrIvBKCZBwvFK84Z3TXSKQrARIOJK15ShuIhBHAiQccYRPRROBZCVAwpGsLUdxE4E4EkhY4YgjEyqaCBCBCARIOCIAottEgAisJUDCsZYJXSECRCACARKOCIDoNhHYMgRiWBESjhjCJFdEIFUIkHCkSktTPYlADAmQcMQQJrkiAqlCgIQjVVqa6hmeAN1dFwESjnXhImMiQAS8BEg4vBTofyJABNZFgIRjXbjImAgQAS8BEg4vBfo/PAG6SwQCCJBwBACht0SACEQmQMIRmRFZEAEiEECAhCMACL0lAkQgMgESjsiMwlvQXSKQggRIOFKw0anKRGCjBEg4NkqQ8hOBFCRAwpGCjU5VJgIbJfBqhWOj0VF+IkAEEpIACUdCNgsFRQQSmwAJR2K3D0VHBBKSAAlHQjYLBUUEQhFIjOskHInRDhQFEUgqAiQcSdVcFCwRSAwCJByJ0Q4UBRFIKgIkHEnVXBRseAJ0d7MIkHBsFmkqhwhsIQIkHFuoMakqRGCzCJBwbBZpKocIbCECJBxbqDHDV4XuEoHYESDhiB1L8kQEUoYACUfKNDVVlAjEjgAJR+xYkicikDIESDhWmpoORIAIrIcACcd6aJEtESACKwRIOFYw0IEIEIH1ECDhWA8tsiUCRGCFQBTCsWJHByJABIjAKgESjlUUdEIEiEC0BEg4oiVFdkSACKwSIOFYRUEnRGDTCCR9QSQcSd+EVAEisPkESDg2nzmVSASSngAJR9I3IVWACGw+ARKOzWdOJYYnQHeTgAAJRxI0EoVIBBKNAAlHorUIxUMEkoAACUcSNBKFSAQSjQAJR6K1SPh46C4RSAgCJBwJ0QwUBBFILgL/CAAA//+UKHUDAAAABklEQVQDAEtB8LfKlpQ3AAAAAElFTkSuQmCC" alt="Clínica Zabala">
+        <img src="data:image/png;base64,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" alt="Clínica Zabala">
       </div>
       <div class="inst-divider"></div>
       <div class="inst-proa">
@@ -465,6 +509,7 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
       <div><b>TDM</b> — Monitoreo terapéutico de fármacos (<em>Therapeutic Drug Monitoring</em>)</div>
       <div><b>TMP-SMX</b> — Trimetoprima-sulfametoxazol</div>
       <div><b>UCI</b> — Unidad de Cuidados Intensivos</div>
+      <div><b>Css</b> — Concentración sérica en estado estacionario (<em>steady-state</em>)</div>
       <div><b>VPN</b> — Valor Predictivo Negativo</div>
     </div>
   </div>
@@ -481,7 +526,7 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
         <h3>2b. Mantenimiento UCI</h3>
         <div class="box bb">
           <strong>Infusión continua en 24 hs</strong>, iniciada inmediatamente post-carga<br>
-          Dosis ajustada a ClCr (tabla §4) · Máx: <strong>4,5 g/día · 2 g/dosis</strong><sup class="c">[1,3]</sup><br>
+          Dosis ajustada a ClCr (tabla 4) · Máx: <strong>4,5 g/día · 2 g/dosis</strong><sup class="c">[1,3]</sup><br>
           <small>Si pasa a piso con inf. continua activa → continuar la misma modalidad</small>
         </div>
       </div>
@@ -520,7 +565,7 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
         <h3>Estabilidad y preparación</h3>
         <table>
           <tr><th>Paso</th><th>Detalle</th></tr>
-          <tr><td>Reconstitución</td><td>20 ml agua destilada · 24 hs Tº amb · 14 días heladera</td></tr>
+          <tr><td>Reconstitución</td><td>500 mg en 10 ml agua destilada · 24 hs Tº amb · 14 días heladera</td></tr>
           <tr><td>Solvente</td><td>SF o Dextrosa 5%</td></tr>
           <tr><td>Concentración</td><td>2,5–5 mg/ml (máx 5 mg/ml)</td></tr>
           <tr><td>Dilución</td><td>24 hs Tº amb · 14 días heladera</td></tr>
@@ -544,7 +589,7 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
     <div class="al aa"><b>⚠️</b>La dosis de CARGA nunca se ajusta por función renal. Solo el mantenimiento.</div>
     <table>
       <tr><th>ClCr (ml/min)</th><th>Dosis</th><th>Intervalo intermitente</th><th>Modalidad UCI</th></tr>
-      <tr><td>&gt;90 a &lt;130</td><td>15–20 mg/kg</td><td>c/8–12 hs</td><td>Inf. continua (riñón hiperfiltrante) — ver §10</td></tr>
+      <tr><td>&gt;90 a &lt;130</td><td>15–20 mg/kg</td><td>c/8–12 hs</td><td>Inf. continua (riñón hiperfiltrante) — ver sección 10</td></tr>
       <tr><td>50–90</td><td>15–20 mg/kg</td><td>c/12 hs</td><td>Inf. continua (riñón hiperfiltrante)</td></tr>
       <tr><td>15 a &lt;50</td><td>10–15 mg/kg</td><td>c/24 hs</td><td>Inf. continua estándar</td></tr>
       <tr><td>&lt;15</td><td>7 mg/kg/día</td><td>c/24 hs + TDM estrecho</td><td>Inf. continua estándar</td></tr>
@@ -578,7 +623,7 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
       <tr><td>Función renal normal</td><td>Antes de la <strong>4ª dosis</strong></td><td>30 min antes de infundir, contando desde la carga si se indicó</td></tr>
       <tr><td>IR (dosificación c/24–48 hs)</td><td>Antes de la <strong>2ª dosis</strong></td><td>No esperar la 4ª dosis</td></tr>
     </table>
-    <div class="al aa"><b>⏱️ Momento crítico (piso/guardia):</b>Dosis c/12 hs → a las <strong>12 hs post-carga</strong>. Dosis c/24 hs → a las <strong>24 hs post-carga</strong>. Lo único INMEDIATO post-carga es la infusión continua (UCI).</div>
+    <div class="al aa"><b>⏱️ Clave de administración (piso/guardia):</b>Dosis c/12 hs → a las <strong>12 hs post-carga</strong>. Dosis c/24 hs → a las <strong>24 hs post-carga</strong>. Lo único INMEDIATO post-carga es la infusión continua (UCI).</div>
     <h3>5c. Niveles valle posteriores — intermitente</h3>
     <table>
       <tr><th>Situación</th><th>Frecuencia</th></tr>
@@ -716,7 +761,7 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
       <div>
         <h3>Manejo</h3>
         <ul class="bul">
-          <li>Dosis: 40–45 mg/kg/día (tabla §4)</li>
+          <li>Dosis: 40–45 mg/kg/día (tabla 4)</li>
           <li>Preferir infusión continua para Css estable<sup class="c">[42]</sup></li>
           <li>Si intermitente: c/6–8 hs</li>
           <li>Vancocinemia c/24–48 hs</li>
@@ -943,7 +988,7 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
               <small>Iniciar INMEDIATAMENTE post-carga<br>Dosis ajustada a ClCr<br>Máx: 4,5 g/día</small>
             </div>
             <div class="arr">↓</div>
-            <div class="nd nd-teal" style="font-size:11.5px">→ Ver Algoritmo 2</div>
+            <div class="nd nd-teal" style="font-size:11.5px"><span onclick="showSection('algoritmos', document.querySelectorAll('.main-tab')[1]); showPanel(1);" style="display:inline-block;margin-top:4px;padding:4px 10px;background:#1a3a5c;color:#7ec8f7;border:1px solid #3a85c8;border-radius:14px;font-size:11px;font-weight:600;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:rgba(58,133,200,0.3);touch-action:manipulation">→ Algoritmo 2: UCI — Infusión continua</span></div>
           </div>
           <div class="branch-col">
             <div class="branch-label">🏨 Piso / Guardia</div>
@@ -953,7 +998,7 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
               <small>Dosis ajustada a ClCr<br>Máx: 4,5 g/día · 2 g/dosis<br>1ª dosis: a las 12 hs post-carga (c/12h) o 24 hs (c/24h)</small>
             </div>
             <div class="arr">↓</div>
-            <div class="nd nd-teal" style="font-size:11.5px">→ Ver Algoritmo 3</div>
+            <div class="nd nd-teal" style="font-size:11.5px"><span onclick="showSection('algoritmos', document.querySelectorAll('.main-tab')[1]); showPanel(2);" style="display:inline-block;margin-top:4px;padding:4px 10px;background:#1a3a5c;color:#7ec8f7;border:1px solid #3a85c8;border-radius:14px;font-size:11px;font-weight:600;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:rgba(58,133,200,0.3);touch-action:manipulation">→ Algoritmo 3: Piso / Guardia</span></div>
           </div>
         </div>
       </div>
@@ -1025,24 +1070,24 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
     <div class="nd nd-q">¿ClCr medido?</div>
     <div class="arr">↓</div>
 
-    <div class="branch b3">
+    <div class="branch b3" id="alg2_doses">
       <div class="branch-col">
         <div class="branch-label">≥130 ml/min</div>
         <div class="arr">↓</div>
-        <div class="nd nd-warn">Riñón hiperfiltrante<br><small>→ Ver Algoritmo 4</small></div>
+        <div class="nd nd-warn dose-row" data-min="130" data-max="9999">Riñón hiperfiltrante<br><small><span onclick="showSection('algoritmos', document.querySelectorAll('.main-tab')[1]); showPanel(3);" style="display:inline-block;margin-top:4px;padding:4px 10px;background:#1a3a5c;color:#7ec8f7;border:1px solid #3a85c8;border-radius:14px;font-size:11px;font-weight:600;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:rgba(58,133,200,0.3);touch-action:manipulation">→ Algoritmo 4: Riñón hiperfiltrante</span></small></div>
       </div>
       <div class="branch-col">
         <div class="branch-label">15–129 ml/min</div>
         <div class="arr">↓</div>
-        <div class="nd nd-uci">
+        <div class="nd nd-uci dose-row" data-min="15" data-max="130">
           Infusión continua 24 hs
-          <small>15–30 mg/kg/día según ClCr<br>(tabla §4 de la guía)<br>Máx: 4,5 g/día</small>
+          <small>15–30 mg/kg/día según ClCr<br>(tabla 4 de la guía)<br>Máx: 4,5 g/día</small>
         </div>
       </div>
       <div class="branch-col">
         <div class="branch-label">&lt;15 ml/min / terapia de reemplazo renal continua (CRRT)</div>
         <div class="arr">↓</div>
-        <div class="nd nd-amber">7 mg/kg/día (ClCr &lt;15)<br>o ver Algoritmo 5 (hemodiálisis (HD))<br><small>o guía CRRT §9</small></div>
+        <div class="nd nd-amber dose-row" data-min="0" data-max="15">7 mg/kg/día (ClCr &lt;15)<br><span onclick="showSection('algoritmos', document.querySelectorAll('.main-tab')[1]); showPanel(4);" style="display:inline-block;margin-top:4px;padding:4px 10px;background:#1a3a5c;color:#7ec8f7;border:1px solid #3a85c8;border-radius:14px;font-size:11px;font-weight:600;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:rgba(58,133,200,0.3);touch-action:manipulation">→ Algoritmo 5: Hemodiálisis</span><br><small>o guía CRRT sección 9</small></div>
       </div>
     </div>
 
@@ -1125,14 +1170,25 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
     <div class="nd nd-start">Paciente en piso o guardia<br>post-dosis de carga (25 mg/kg endovenosa (EV)) o sin carga (no grave)</div>
     <div class="arr">↓</div>
 
+<div class="calc-box">
+      <h4>🧮 Calculadora ClCr (Cockcroft-Gault)</h4>
+      <div class="calc-row">
+        <div class="calc-field"><label>Edad (años)</label><input type="number" id="calc_alg3_age" min="1" max="120" placeholder="ej. 70"></div>
+        <div class="calc-field"><label>Peso (kg)</label><input type="number" id="calc_alg3_wt" min="1" max="300" placeholder="ej. 70"></div>
+        <div class="calc-field"><label>Creatinina (mg/dL)</label><input type="number" id="calc_alg3_cr" min="0.1" max="20" step="0.1" placeholder="ej. 1.2"></div>
+        <div class="calc-field"><label>Sexo</label><select id="calc_alg3_sex"><option value="M">Masculino</option><option value="F">Femenino</option></select></div>
+        <button class="calc-btn" onclick="calcClCr('calc_alg3', 'alg3_doses')">Calcular</button>
+      </div>
+      <div class="calc-result" id="calc_alg3_result"></div>
+    </div>
     <div class="nd nd-q">¿Función renal?</div>
     <div class="arr">↓</div>
 
-    <div class="branch b3">
+    <div class="branch b3" id="alg3_doses">
       <div class="branch-col">
         <div class="branch-label">clearance de creatinina (ClCr) ≥50 ml/min<br>(función renal normal (FRN))</div>
         <div class="arr">↓</div>
-        <div class="nd nd-piso">15–20 mg/kg c/12 hs<br><small>Máx 2 g/dosis · 4,5 g/día</small></div>
+        <div class="nd nd-piso dose-row" data-min="50" data-max="9999">15–20 mg/kg c/12 hs<br><small>Máx 2 g/dosis · 4,5 g/día</small></div>
         <div class="arr">↓</div>
         <div class="nd nd-amber">1ª dosis de mantenimiento:<br>A las 12 hs post-carga<br><small>(no inmediato)</small></div>
         <div class="arr">↓</div>
@@ -1141,7 +1197,7 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
       <div class="branch-col">
         <div class="branch-label">ClCr 15–49 ml/min<br>(insuficiencia renal (IR) moderada)</div>
         <div class="arr">↓</div>
-        <div class="nd nd-piso">10–15 mg/kg c/24 hs<br><small>Máx 2 g/dosis · 4,5 g/día</small></div>
+        <div class="nd nd-piso dose-row" data-min="15" data-max="50">10–15 mg/kg c/24 hs<br><small>Máx 2 g/dosis · 4,5 g/día</small></div>
         <div class="arr">↓</div>
         <div class="nd nd-amber">1ª dosis de mantenimiento:<br>A las 24 hs post-carga<br><small>(no inmediato)</small></div>
         <div class="arr">↓</div>
@@ -1150,7 +1206,7 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
       <div class="branch-col">
         <div class="branch-label">ClCr &lt;15 ml/min<br>(IR grave)</div>
         <div class="arr">↓</div>
-        <div class="nd nd-warn">7 mg/kg c/24–48 hs<br><small>Monitoreo estrecho<br>Considerar nefrólogo</small></div>
+        <div class="nd nd-warn dose-row" data-min="0" data-max="15">7 mg/kg c/24–48 hs<br><small>Monitoreo estrecho<br>Considerar nefrólogo</small></div>
         <div class="arr">↓</div>
         <div class="nd nd-action">1ª vancocinemia:<br>Antes de la 2ª dosis</div>
       </div>
@@ -1192,7 +1248,7 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
       <div class="branch-col">
         <div class="branch-label">SÍ</div>
         <div class="arr">↓</div>
-        <div class="nd nd-uci">Rotar a infusión continua<br><small>→ Ver Algoritmo 2</small></div>
+        <div class="nd nd-uci">Rotar a infusión continua<br><small><span onclick="showSection('algoritmos', document.querySelectorAll('.main-tab')[1]); showPanel(1);" style="display:inline-block;margin-top:4px;padding:4px 10px;background:#1a3a5c;color:#7ec8f7;border:1px solid #3a85c8;border-radius:14px;font-size:11px;font-weight:600;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:rgba(58,133,200,0.3);touch-action:manipulation">→ Algoritmo 2: UCI — Infusión continua</span></small></div>
       </div>
       <div class="branch-col">
         <div class="branch-label">NO</div>
@@ -1270,7 +1326,7 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
       <div class="branch-col">
         <div class="branch-label">🟢 NO — Sin sospecha</div>
         <div class="arr">↓</div>
-        <div class="nd nd-ok">Dosificación estándar<br><small>Continuar según Algoritmo 2</small></div>
+        <div class="nd nd-ok">Dosificación estándar<br><small><span onclick="showSection('algoritmos', document.querySelectorAll('.main-tab')[1]); showPanel(1);" style="display:inline-block;margin-top:4px;padding:4px 10px;background:#1a3a5c;color:#7ec8f7;border:1px solid #3a85c8;border-radius:14px;font-size:11px;font-weight:600;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:rgba(58,133,200,0.3);touch-action:manipulation">→ Algoritmo 2: UCI — Infusión continua</span></small></div>
       </div>
     </div>
 
@@ -1362,7 +1418,10 @@ sup.c{font-size:9px;color:var(--bl);vertical-align:super;font-style:italic}
 </div>
 
 <div class="footer">
-  Documento de uso institucional · Clínica Zabala · PROA | Infectología · Validar con infectología y farmacia clínica local · Versión octubre 2026
+  Documento de uso institucional · Clínica Zabala · PROA | Infectología · Validar con infectología y farmacia clínica local · <strong>Versión diciembre 2026</strong>
+  <div style="margin-top:6px;font-size:10px;color:#aaa;border-top:1px solid rgba(255,255,255,0.1);padding-top:6px;max-width:700px;margin-left:auto;margin-right:auto">
+    © Clínica Zabala — Documento controlado por PROA/Infectología. Toda modificación fuera de este canal no está autorizada y no representa la versión institucional vigente. Distribuir únicamente el enlace oficial.
+  </div>
 </div>
 
 <script>
@@ -1446,6 +1505,41 @@ document.addEventListener('DOMContentLoaded', function() {
   var secGuia = document.getElementById('sec-guia');
   if (secGuia) secGuia.style.display = 'block';
 });
+
+// ── Calculadora Cockcroft-Gault ──
+function calcClCr(calcId, tableId) {
+  var age = parseFloat(document.getElementById(calcId + '_age').value);
+  var wt  = parseFloat(document.getElementById(calcId + '_wt').value);
+  var cr  = parseFloat(document.getElementById(calcId + '_cr').value);
+  var sex = document.getElementById(calcId + '_sex').value;
+  var res = document.getElementById(calcId + '_result');
+
+  if (isNaN(age) || isNaN(wt) || isNaN(cr) || cr <= 0) {
+    res.style.display = 'block';
+    res.style.background = '#fff3e0'; res.style.borderColor = '#e65100'; res.style.color = '#bf360c';
+    res.textContent = 'Completá todos los campos con valores válidos.';
+    return;
+  }
+  var clcr = ((140 - age) * wt) / (72 * cr);
+  if (sex === 'F') clcr *= 0.85;
+  clcr = Math.round(clcr * 10) / 10;
+
+  res.style.display = 'block';
+  res.style.background = '#e8f4e8'; res.style.borderColor = '#2e7d32'; res.style.color = '#1b5e20';
+  res.textContent = 'ClCr estimado: ' + clcr + ' ml/min';
+
+  // Resaltar la fila correspondiente en la tabla
+  if (tableId) {
+    var rows = document.querySelectorAll('#' + tableId + ' .dose-row');
+    rows.forEach(function(r) { r.classList.remove('highlighted'); });
+    rows.forEach(function(r) {
+      var min = parseFloat(r.getAttribute('data-min') || '-Infinity');
+      var max = parseFloat(r.getAttribute('data-max') || 'Infinity');
+      if (clcr >= min && clcr < max) r.classList.add('highlighted');
+    });
+  }
+}
+
 </script>
 </body>
 </html>

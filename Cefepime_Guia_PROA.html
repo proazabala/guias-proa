@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<!--
+  DOCUMENTO OFICIAL — CLÍNICA ZABALA · PROA / INFECTOLOGÍA
+  Guía Clínica y Algoritmos — Cefepime
+  ID de versión oficial: ZABALA-PROA-CEFEPIME-v1-2026-12
+  Fecha de publicación: 2026-12-03
+  Hash SHA-256 del contenido (previo a este bloque): 55463b7dfd52519eacaf7e2422e8b2510fc4e2e2c6ba38b1e3a94d7df8fc8f64
+  Toda copia que no coincida con este ID/hash no es la versión institucional vigente.
+  Validar autenticidad con PROA/Infectología, Clínica Zabala.
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cefepime — Guía rápida PROA</title>
+<style>
+  :root{
+    --ink:#1B2430;
+    --ink-soft:#4B5563;
+    --paper:#F7F8F6;
+    --paper-raised:#FFFFFF;
+    --teal:#0F5C5C;
+    --teal-dark:#0A4040;
+    --teal-tint:#E5F1EF;
+    --amber:#A6592A;
+    --amber-tint:#FBEEE3;
+    --red:#973B31;
+    --red-tint:#FBEAE7;
+    --green:#3E7C55;
+    --green-tint:#E9F3EA;
+    --gold:#8A6D1D;
+    --gold-tint:#FBF3DD;
+    --purple:#6A4E8C;
+    --purple-tint:#F1ECF6;
+    --line:#DDE1DE;
+    --radius:10px;
+    --serif: 'Iowan Old Style','Palatino Linotype', Palatino, Georgia, 'Noto Serif', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); font-size:16px; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:0 20px 80px;}
+
+  /* ---------- institutional header (logo) ---------- */
+  .inst-hdr{
+    background: linear-gradient(135deg, #0b2f52 0%, #1a5c96 100%);
+    color:#fff; padding:0;
+  }
+  .inst-top{
+    max-width:880px; margin:0 auto; padding:18px 20px;
+    display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;
+  }
+  .inst-logo{ display:flex; align-items:center; gap:16px; }
+  .inst-logo-img-wrap{
+    background:#fff; border-radius:10px; overflow:hidden;
+    width:230px; height:78px; padding:6px 14px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .inst-logo-img-wrap img{ width:100%; height:auto; display:block; }
+  .inst-divider{ width:1px; height:44px; background:rgba(255,255,255,.3); }
+  .inst-proa{ line-height:1.2; }
+  .inst-proa .proa-label{ display:block; font-size:26px; font-weight:700; letter-spacing:.02em; }
+  .inst-proa .proa-sub{ display:block; font-size:11px; font-weight:400; opacity:.8; }
+  .inst-title{ text-align:right; flex:1; min-width:160px; }
+  .inst-title h1{ font-size:20px; font-weight:800; margin:0 0 3px; }
+  .inst-title .sub{ font-size:11.5px; opacity:.72; }
+  @media (max-width:640px){
+    .inst-top{ flex-direction:column; align-items:center; text-align:center; }
+    .inst-logo{ flex-direction:column; align-items:center; gap:8px; }
+    .inst-divider{ width:40px; height:1px; }
+    .inst-logo-img-wrap{ width:190px; height:70px; }
+    .inst-title{ text-align:center; min-width:unset; }
+    .inst-title h1{ font-size:16px; }
+    .inst-proa{ text-align:center; }
+    .inst-proa .proa-label{ font-size:22px; }
+  }
+  @media print{ .inst-hdr{ background:#0b2f52 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+
+  header.hero{
+    background:linear-gradient(155deg, var(--teal-dark) 0%, var(--teal) 62%, #17766f 100%);
+    color:#F2F7F5; padding:46px 20px 34px;
+  }
+  header.hero .wrap{padding:0;}
+  .eyebrow{ font-size:13px; letter-spacing:.02em; color:#BFE3DA; margin:0 0 10px; }
+  h1.drug{
+    font-family:var(--serif); font-weight:600; font-size:clamp(38px,7vw,58px);
+    margin:0 0 6px; letter-spacing:-0.01em;
+  }
+  .drug-sub{ font-size:17px; color:#D7ECE6; max-width:56ch; margin:0 0 22px; }
+  .factstrip{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  .fact{
+    background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22);
+    border-radius:999px; padding:7px 14px; font-size:13.5px; color:#EAF6F2; white-space:nowrap;
+  }
+  .fact b{color:#fff;}
+
+  nav.jump{
+    position:sticky; top:0; z-index:40;
+    background:rgba(247,248,246,.94); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.jump .inner{
+    max-width:880px; margin:0 auto; padding:0 20px;
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none;
+  }
+  nav.jump .inner::-webkit-scrollbar{display:none;}
+  nav.jump a{
+    flex:0 0 auto; font-size:13.5px; color:var(--ink-soft); text-decoration:none;
+    padding:12px 10px; border-bottom:2px solid transparent; white-space:nowrap;
+  }
+  nav.jump a:hover{color:var(--teal);}
+  nav.jump a.active{color:var(--teal-dark); border-bottom-color:var(--teal);}
+
+  section{padding:38px 0 6px; border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  h2{
+    font-family:var(--serif); font-size:26px; font-weight:600; color:var(--teal-dark);
+    margin:0 0 4px; display:flex; align-items:baseline; gap:10px;
+  }
+  h2 .num{font-size:16px; color:var(--ink-soft); font-family:var(--sans); font-weight:600;}
+  h3{font-size:16.5px; margin:22px 0 8px; color:var(--ink);}
+  p{margin:0 0 12px; color:var(--ink);}
+  .lede{color:var(--ink-soft); font-size:15px; margin-bottom:20px;}
+  ul{margin:0 0 14px; padding-left:20px;}
+  li{margin-bottom:6px;}
+  .muted{color:var(--ink-soft); font-size:14px;}
+  strong{color:var(--ink);}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0 20px;}
+  @media (max-width:640px){ .grid2{grid-template-columns:1fr;} }
+  .card{ background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; }
+  .card.good{border-top:3px solid var(--green);}
+  .card.bad{border-top:3px solid var(--red);}
+  .card h4{margin:0 0 10px; font-size:14.5px; color:var(--ink);}
+  .card ul{margin:0; padding-left:18px;}
+  .card li{font-size:14.5px; margin-bottom:7px;}
+
+  .tblwrap{overflow-x:auto; margin:12px 0 22px; border-radius:var(--radius); border:1px solid var(--line);}
+  table{border-collapse:collapse; width:100%; min-width:520px; background:var(--paper-raised); font-size:14px;}
+  th{ background:var(--teal-dark); color:#fff; text-align:left; font-weight:600; font-size:13px; padding:10px 12px; }
+  td{padding:10px 12px; border-top:1px solid var(--line); vertical-align:top;}
+  tr:nth-child(even) td{background:#FAFBFA;}
+  td.hi{background:var(--red-tint) !important; font-weight:600;}
+  td.mid{background:var(--gold-tint) !important; font-weight:600;}
+  td.ok{background:var(--green-tint) !important; font-weight:600;}
+  .small{font-size:12.5px;}
+
+  .callout{ border-left:4px solid var(--teal); background:var(--teal-tint); padding:12px 16px; border-radius:0 8px 8px 0; font-size:14.5px; margin:14px 0 20px; }
+  .callout.warn{border-color:var(--amber); background:var(--amber-tint);}
+  .callout.danger{border-color:var(--red); background:var(--red-tint);}
+  .callout b{display:block; margin-bottom:3px;}
+
+  .callout.danger.loud{
+    border-left-width:7px;
+    box-shadow:0 0 0 1px #E7C3BC inset, 0 2px 10px rgba(151,59,49,.12);
+    padding:16px 18px;
+    font-size:15.5px;
+  }
+  .callout.danger.loud b{ font-size:16.5px; display:flex; align-items:center; gap:7px; margin-bottom:6px; }
+
+  .steps{list-style:none; margin:14px 0 22px; padding:0; counter-reset:step;}
+  .steps li{ counter-increment:step; position:relative; padding-left:38px; margin-bottom:14px; font-size:14.5px; }
+  .steps li::before{
+    content:counter(step); position:absolute; left:0; top:0;
+    width:26px; height:26px; border-radius:50%; background:var(--teal); color:#fff;
+    font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ---------- algorithm flow ---------- */
+  .algo{ margin:26px 0 40px; }
+  .algo-head{ margin-bottom:16px; }
+  .algo-head .tag{
+    display:inline-block; font-size:12px; font-weight:700; letter-spacing:.02em;
+    color:var(--teal-dark); background:var(--teal-tint); padding:3px 10px; border-radius:999px; margin-bottom:8px;
+  }
+  .algo-head h3{ margin:0; font-size:19px; }
+  .flow{ display:flex; flex-direction:column; align-items:center; }
+  .fnode{
+    width:100%; max-width:600px; background:var(--paper-raised); border:1.5px solid var(--line);
+    border-radius:10px; padding:13px 20px; text-align:center; font-size:14.5px; font-weight:600;
+    color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .fnode .helper{ display:block; font-weight:400; font-size:12.5px; color:var(--ink-soft); margin-top:5px; }
+  .algo-link{ color:var(--teal-dark); font-weight:700; text-decoration:underline; cursor:pointer; }
+  .algo-link:hover{ color:var(--teal); }
+  .fnode.start{ background:var(--teal-tint); border-color:#BFE0DA; color:var(--teal-dark); }
+  .fnode.question{ background:var(--gold-tint); border-color:#E7D9A8; color:#6B540F; }
+  .fnode.neutral{ background:#F0F1F3; border-color:#D8DBDF; }
+  .fnode.good{ background:var(--green-tint); border-color:#BFDCC6; color:#2C5E3D; }
+  .fnode.bad{ background:var(--red-tint); border-color:#E7C3BC; color:var(--red); }
+  .fconnector{ width:2px; height:20px; background:#C7CCC9; }
+  .fbranches{ display:flex; gap:18px; justify-content:center; width:100%; margin-top:0; align-items:flex-start; flex-wrap:wrap; }
+  .fbranch{ flex:1 1 240px; max-width:300px; display:flex; flex-direction:column; align-items:center; }
+  .fbranch-label{
+    font-size:11.5px; font-weight:700; letter-spacing:.03em; padding:2px 11px; border-radius:999px;
+    margin-bottom:8px; background:#E7E9E7; color:#495057;
+  }
+  .fbranch .fnode{ font-size:13.5px; }
+  .fend{ font-size:11px; color:var(--ink-soft); margin-top:6px; font-style:italic; }
+
+  .algo-warnbox{ margin-top:22px; background:var(--red-tint); border:1px solid #E7C3BC; border-radius:10px; padding:16px 20px; }
+  .algo-warnbox p{ margin:0 0 10px; font-size:14px; font-weight:600; color:var(--red); }
+  .algo-warnbox .xgrid{ display:grid; grid-template-columns:1fr 1fr; gap:8px 18px; }
+  @media (max-width:640px){ .algo-warnbox .xgrid{grid-template-columns:1fr;} }
+  .algo-warnbox .xitem{ font-size:13.5px; color:#6E2F27; display:flex; gap:8px; }
+  .algo-warnbox .xitem::before{ content:"✕"; font-weight:800; color:var(--red); flex:0 0 auto; }
+
+  .algo-dosegrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:6px; width:100%; max-width:720px; }
+  .dosecell{ border-radius:8px; padding:10px 12px; font-size:13px; border:1px solid var(--line); }
+  .dosecell b{ display:block; font-size:12.5px; margin-bottom:3px; }
+  .dosecell.ok{ background:var(--green-tint); border-color:#BFDCC6; }
+  .dosecell.mid{ background:var(--gold-tint); border-color:#E7D9A8; }
+  .dosecell.hi{ background:var(--red-tint); border-color:#E7C3BC; }
+  .dosecell.purple{ background:var(--purple-tint); border-color:#D9CCE6; }
+  .dosecell.neutral{ background:#F0F1F3; border-color:#D8DBDF; }
+  .dosecell.dosecell-match{
+    border-color:var(--red); border-width:3px;
+    animation: dosecellPulse 1.3s ease-in-out infinite;
+    position:relative; z-index:1;
+  }
+  @keyframes dosecellPulse{
+    0%, 100% { box-shadow:0 0 0 2px #fff, 0 0 0 5px var(--red), 0 0 10px 2px rgba(151,59,49,.55); }
+    50%      { box-shadow:0 0 0 2px #fff, 0 0 0 5px var(--red), 0 0 18px 6px rgba(151,59,49,.85); }
+  }
+
+  .clcr-form{ display:flex; flex-wrap:wrap; gap:7px; justify-content:center; margin-top:10px; font-weight:400; }
+  .clcr-form input, .clcr-form select{
+    font-size:13px; padding:7px 9px; border:1px solid var(--line); border-radius:7px;
+    font-family:var(--sans); width:118px; background:#fff; color:var(--ink);
+  }
+  .clcr-form select{ width:auto; }
+  .clcr-form button{
+    font-size:13px; font-weight:700; padding:7px 14px; border-radius:7px; border:none;
+    background:var(--teal); color:#fff; cursor:pointer; font-family:var(--sans);
+  }
+  .clcr-form button:hover{ background:var(--teal-dark); }
+  .clcr-result{ margin-top:10px; font-weight:700; font-size:14.5px; color:var(--teal-dark); min-height:20px; }
+  .clcr-warn{
+    margin-top:12px; padding:9px 12px; background:var(--amber-tint); border:1px solid #E7D9A8;
+    border-radius:7px; font-size:12px; font-weight:400; line-height:1.4; color:#6B540F; text-align:left;
+  }
+
+  .algo-note{ margin-top:18px; font-size:13.5px; color:var(--ink-soft); font-style:italic; border-top:1px dashed var(--line); padding-top:14px; }
+
+  @media print{
+    nav.jump, .print-btn{display:none;}
+    header.hero{background:var(--teal-dark) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    section{break-inside:avoid-page; border-bottom:none;}
+    .tblwrap, .algo{break-inside:avoid-page;}
+    body{font-size:12.5px;}
+  }
+
+  .print-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3);
+    color:#fff; padding:8px 14px; border-radius:8px; font-size:13.5px; cursor:pointer; margin-top:6px;
+  }
+  .print-btn:hover{background:rgba(255,255,255,.22);}
+
+  footer{ padding:30px 0 10px; color:var(--ink-soft); font-size:12.5px; }
+  footer ol{padding-left:18px;}
+  footer li{margin-bottom:6px;}
+  .footer-inst{ text-align:center; font-size:11px; color:#888; padding:18px 20px; border-top:1px solid var(--line); }
+
+  /* ---------- main-nav (Guía / Algoritmos) ---------- */
+  .main-nav{ background:#0f2440; border-top:2px solid rgba(255,255,255,.05); }
+  .main-nav-inner{ display:flex; max-width:880px; margin:0 auto; }
+  .main-tab{
+    flex:1; padding:13px 20px; text-align:center; font-size:13px; font-weight:700;
+    color:#a0bdd4; background:none; border:none; border-bottom:3px solid transparent;
+    cursor:pointer; transition:.15s; font-family:var(--sans); letter-spacing:.3px;
+    -webkit-tap-highlight-color:rgba(58,133,200,.2); touch-action:manipulation;
+  }
+  .main-tab:hover{ color:#fff; background:rgba(255,255,255,.06); }
+  .main-tab.active{ color:#fff; border-bottom-color:#3a85c8; background:rgba(255,255,255,.04); }
+
+  /* ---------- algoritmos: tabs secundarios ---------- */
+  .alg-tabs{ background:#1a3a5c; border-bottom:1px solid rgba(255,255,255,.08); }
+  .alg-tabs-inner{ display:flex; overflow-x:auto; max-width:880px; margin:0 auto; }
+  .alg-tabs-inner::-webkit-scrollbar{ height:3px; }
+  .alg-tabs-inner::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.2); }
+  .tab-btn{
+    flex-shrink:0; padding:10px 16px; font-size:11.5px; font-weight:600; color:#a0bdd4;
+    background:none; border:none; border-bottom:3px solid transparent; cursor:pointer;
+    white-space:nowrap; transition:.15s; font-family:var(--sans);
+    -webkit-tap-highlight-color:rgba(58,133,200,.2); touch-action:manipulation;
+  }
+  .tab-btn:hover{ color:#fff; background:rgba(255,255,255,.07); }
+  .tab-btn.active{ color:#fff; border-bottom-color:#3a85c8; }
+
+  /* ---------- sections / panels ---------- */
+  .section{ display:none; }
+  .section.active{ display:block; }
+  .panel{ display:none; }
+  .panel.active{ display:block; }
+
+  @media print{
+    .main-nav, .alg-tabs{ display:none; }
+    .section{ display:block !important; }
+    .panel{ display:block !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="inst-hdr">
+  <div class="inst-top">
+    <div class="inst-logo">
+      <div class="inst-logo-img-wrap">
+        <img src="data:image/png;base64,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" alt="Clínica Zabala">
+      </div>
+      <div class="inst-divider"></div>
+      <div class="inst-proa">
+        <span class="proa-label">PROA</span>
+        <span class="proa-sub">Infectología</span>
+      </div>
+    </div>
+    <div class="inst-title">
+      <h1>Cefepime<br>Guía Clínica y Algoritmos</h1>
+      <div class="sub">Espectro · Riesgo BLEE · Dosificación · Algoritmos</div>
+    </div>
+  </div>
+</div>
+
+<div class="main-nav">
+  <div class="main-nav-inner">
+    <button class="main-tab active" onclick="showSection('guia', this)">📋 Guía Clínica</button>
+    <button class="main-tab" onclick="showSection('algoritmos', this)">🔀 Algoritmos por escenario</button>
+  </div>
+</div>
+
+<div class="section active" id="sec-guia">
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Programa de Optimización de Antimicrobianos (PROA) · Guía rápida</p>
+    <h1 class="drug">Cefepime</h1>
+    <p class="drug-sub">Cefalosporina de 4ª generación. Espectro, indicaciones, dosificación, algoritmos y neurotoxicidad.</p>
+    <div class="factstrip">
+      <span class="fact"><b>Bactericida</b> · unión a PBP</span>
+      <span class="fact"><b>~85%</b> eliminación renal sin cambios</span>
+      <span class="fact"><b>NIC</b> — principal adverso limitante</span>
+      <span class="fact">Ajuste renal <b>obligatorio</b></span>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨 Imprimir / guardar como PDF</button>
+  </div>
+</header>
+
+<nav class="jump" id="jumpnav">
+  <div class="inner">
+    <a href="#espectro">Espectro</a>
+    <a href="#blee">Riesgo BLEE</a>
+    <a href="#indicaciones">Indicaciones</a>
+    <a href="#dosis">Dosificación</a>
+    <a href="#adversos">Adversos</a>
+    <a href="#neurotox">Neurotoxicidad</a>
+    <a href="#criterios">Criterios</a>
+    <a href="#poblaciones">Poblaciones</a>
+    <a href="#biblio">Bibliografía</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section id="espectro">
+    <h2><span class="num">01</span> Espectro microbiológico</h2>
+    <div class="grid2">
+      <div class="card good">
+        <h4>Cobertura adecuada</h4>
+        <ul>
+          <li><em>Pseudomonas aeruginosa</em> sensible</li>
+          <li>Enterobacterales sensibles</li>
+          <li>Productores de AmpC (β-lactamasas cromosómicas inducibles): <em>Enterobacter cloacae</em>, <em>Klebsiella aerogenes</em>, <em>Citrobacter freundii</em>, <em>Serratia marcescens</em>, <em>Morganella morganii</em>, <em>Providencia spp.</em></li>
+          <li><em>Streptococcus spp.</em></li>
+          <li><em>Staphylococcus aureus</em> sensible a meticilina (SAMS)</li>
+        </ul>
+      </div>
+      <div class="card bad">
+        <h4>Sin actividad clínica confiable</h4>
+        <ul>
+          <li>Enterobacterales productores de BLEE (betalactamasas de espectro extendido)*</li>
+          <li>Carbapenemasas (KPC, NDM, OXA-48, VIM, IMP)</li>
+          <li><em>Enterococcus spp.</em></li>
+          <li>Anaerobios (requiere agregar metronidazol)</li>
+          <li>SAMR (<em>S. aureus</em> resistente a meticilina)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted">* Aunque algunos aislamientos BLEE muestran sensibilidad in vitro, <strong>cefepime no debe utilizarse en infecciones por BLEE</strong>: el riesgo de fracaso terapéutico es alto, especialmente en bacteriemias y pacientes críticos.</p>
+  </section>
+
+  <section id="blee">
+    <h2><span class="num">02</span> Riesgo de BLEE / carbapenemasa</h2>
+    <p class="lede">Evaluar siempre estos factores <strong>antes</strong> de elegir cefepime como tratamiento empírico.</p>
+
+    <div class="card bad">
+      <h4>Factores de riesgo</h4>
+      <ul>
+        <li><strong>Colonización o infección previa por BLEE o carbapenemasas</strong> — alto riesgo por sí solo</li>
+        <li>Internación en los últimos 3 meses</li>
+        <li>Uso de cefalosporinas, fluoroquinolonas, piperacilina-tazobactam o carbapenémicos en los últimos 3 meses</li>
+      </ul>
+    </div>
+
+    <div class="callout danger">
+      <b>Si está presente alguno de estos factores</b>
+      No usar cefepime como tratamiento empírico. Preferir carbapenémico si el mecanismo es BLEE o no está definido. Si se confirma o se sospecha fuertemente una carbapenemasa específica, considerar ceftazidima-avibactam ± aztreonam (KPC/OXA-48) o aztreonam-avibactam (metalo-β-lactamasas: NDM/VIM/IMP), validando con microbiología/PROA.
+    </div>
+  </section>
+
+  <section id="indicaciones">
+    <h2><span class="num">03</span> Indicaciones y uso preferente</h2>
+    <h3>Tratamiento empírico inicial (TEI)</h3>
+    <ul>
+      <li>Neutropenia febril de alto riesgo</li>
+      <li>Neumonía hospitalaria (NIH) y asociada a ventilación mecánica (NAV)</li>
+      <li>Neumonía adquirida en la comunidad (NAC) grave en inmunosuprimidos</li>
+      <li>Infección urinaria complicada (incl. asociadas a catéter urinario, ITU-SV) y pielonefritis intrahospitalarias</li>
+      <li>Infección intraabdominal intrahospitalaria (+ metronidazol si anaerobios)</li>
+      <li>Exacerbación pulmonar aguda en fibrosis quística</li>
+      <li>Infección asociada a catéter / de sitio quirúrgico (con vancomicina o daptomicina)</li>
+    </ul>
+    <h3>Tratamiento dirigido, con susceptibilidad comprobada por antibiograma</h3>
+    <ul>
+      <li>Bacteriemia por bacilos Gram negativos (incl. asociada a catéter — IPS-AVC, bacteriemia primaria asociada a acceso venoso central)</li>
+      <li>Neutropenia febril de alto riesgo según el foco</li>
+      <li>NIH / NAVM · Infección urinaria complicada y pielonefritis</li>
+      <li>Infección intraabdominal (+ metronidazol si anaerobios)</li>
+      <li>Osteomielitis / discitis / artritis séptica / prótesis articular por Gram negativos</li>
+      <li>Infección de sitio quirúrgico</li>
+    </ul>
+
+    <div class="grid2">
+      <div class="card good">
+        <h4>Preferir cefepime</h4>
+        <ul>
+          <li>Sospecha/confirmación de <em>P. aeruginosa</em> sensible</li>
+          <li>Enterobacterales productores de AmpC</li>
+          <li>Neutropenia febril sin riesgo de BLEE ni carbapenemasas</li>
+          <li>NIH/NAVM sin evidencia de BLEE ni carbapenemasas</li>
+          <li>ITU complicada por Enterobacterales sensibles</li>
+          <li>Osteomielitis/artritis séptica por Gram negativos sensibles</li>
+          <li>Ahorro de carbapenémicos en <strong>bajo riesgo</strong> de BLEE</li>
+        </ul>
+      </div>
+      <div class="card bad">
+        <h4>Preferir carbapenémico o ceftazidima-avibactam/aztreonam</h4>
+        <ul>
+          <li>BLEE o mecanismo no definido: carbapenémico (p. ej. meropenem)</li>
+          <li>Carbapenemasa confirmada: ceftazidima-avibactam ± aztreonam (KPC/OXA-48) o aztreonam-avibactam (NDM/VIM/IMP)</li>
+          <li>Resistencia documentada a cefepime (p. ej. en <em>Pseudomonas</em>)</li>
+          <li>Fracaso clínico con cefepime</li>
+          <li>Infección por anaerobios como único tratamiento</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="dosis">
+    <h2><span class="num">04</span> Dosificación</h2>
+    <p class="lede">Rango habitual en adultos con función renal normal: 1–2 g EV cada 8–12 horas. Depende del foco, la gravedad, el microorganismo (CIM: concentración inhibitoria mínima), la función renal y la modalidad de infusión.</p>
+
+    <h3>Dosis según gravedad y foco</h3>
+    <div class="tblwrap">
+      <table>
+        <tr><th>Situación clínica</th><th>Dosis</th></tr>
+        <tr><td>Infecciones leves a moderadas (ITU sin sepsis, infecciones de piel no graves, algunas infecciones intraabdominales luego del control del foco, según el germen)</td><td class="ok">1 g EV cada 12 h</td></tr>
+        <tr><td>Infecciones moderadas (ITU complicada, piel/partes blandas, pie diabético, colecistitis, absceso intraabdominal, osteomielitis o artritis — todas sin sospecha de <em>Pseudomonas</em> y sin sepsis/shock)</td><td class="mid">2 g EV cada 12 h</td></tr>
+        <tr><td>Infecciones graves (bacteriemia, neumonía hospitalaria, neutropenia febril, sepsis, shock séptico, <em>Pseudomonas</em>, meningitis)</td><td class="hi">2 g EV cada 8 h</td></tr>
+      </table>
+    </div>
+
+    <div class="tblwrap">
+      <table>
+        <tr><th>Modalidad</th><th>Esquema</th><th>Uso preferente</th></tr>
+        <tr><td>Convencional</td><td>Infusión en ~30 minutos</td><td>Infecciones leves-moderadas</td></tr>
+        <tr><td>Extendida (preferida)</td><td>2 g cada 8 h en infusión de 3–4 h (± carga 2 g/30 min)</td><td>Críticos, sepsis/shock, <em>Pseudomonas</em>, AmpC, riñón hiperfiltrante</td></tr>
+      </table>
+    </div>
+
+    <h3>Ajuste de dosis en función renal alterada</h3>
+    <div class="tblwrap">
+      <table>
+        <tr>
+          <th>ClCr (aclaramiento de creatinina)</th>
+          <th>Dosis hab. 1 g c/12 h</th>
+          <th>Dosis hab. 2 g c/12 h</th>
+          <th>Dosis hab. 2 g c/8 h</th>
+        </tr>
+        <tr>
+          <td class="ok">&gt;60 mL/min</td><td>No requiere ajuste</td><td>No requiere ajuste</td><td>No requiere ajuste</td>
+        </tr>
+        <tr>
+          <td>30–60 mL/min</td><td>1 g c/24 h</td><td>1 g c/12 h</td><td>2 g c/12 h</td>
+        </tr>
+        <tr>
+          <td class="mid">11–29 mL/min</td><td>500 mg c/24 h</td><td>1 g c/24 h</td><td>1 g c/12 h o 2 g c/24 h</td>
+        </tr>
+        <tr>
+          <td class="hi">&lt;11 mL/min</td><td>250 mg c/24 h</td><td>500 mg c/24 h</td><td>1 g c/24 h</td>
+        </tr>
+      </table>
+    </div>
+    <p class="muted">Fuente: UpToDate, Cefepime: Drug Information, 2026. Calcular ClCr por Cockcroft-Gault antes de iniciar y reevaluar función renal a diario.</p>
+
+    <div class="callout warn">
+      <b>Regla de oro</b>
+      Aproximadamente el 85% de cefepime se elimina sin cambios por vía renal. El ajuste correcto de la dosis es la principal medida preventiva de neurotoxicidad.
+    </div>
+  </section>
+
+  <section id="adversos">
+    <h2><span class="num">05</span> Reacciones adversas</h2>
+
+    <h3>Neurotoxicidad inducida por cefepime (NIC)</h3>
+    <p>Alteración del estado mental, afasia, encefalopatía, deterioro de conciencia, mioclonías, convulsiones y status epiléptico no convulsivo. Inicio habitual días 2–5; resolución en mediana de 2–3 días tras suspender el fármaco. <strong>El 80–90% de los casos ocurren en pacientes con disfunción renal.</strong> Ver desarrollo completo en la sección Neurotoxicidad.</p>
+
+    <h3>Infección por <em>Clostridioides difficile</em> (ICD)</h3>
+    <p>Cefepime y meropenem se asocian a mayor riesgo de ICD respecto de piperacilina-tazobactam. Factores de riesgo: exposición antibiótica, cefalosporinas 3ª/4ª generación, internación prolongada, edad avanzada, inmunocompromiso, cirugía/manipulación gastrointestinal (GI), inhibidores de la bomba de protones, quimioterapia.</p>
+
+    <h3>Hipersensibilidad</h3>
+    <p>Inmediatas (anafilaxia, angioedema, urticaria) dentro de la 1ª hora (hasta 6 h). Tardías (exantema, pustulosis exantemática generalizada aguda, DRESS —reacción medicamentosa con eosinofilia y síntomas sistémicos—, Stevens-Johnson, necrólisis epidérmica tóxica) entre 7–14 días y hasta 3 meses. Posible reactividad cruzada con ceftriaxona, cefuroxima, ceftazidima y cefotaxima.</p>
+
+    <div class="tblwrap">
+      <table>
+        <tr><th>Frecuencia</th><th>Reacciones</th></tr>
+        <tr><td>&gt;10%</td><td>Coombs directa positiva sin hemólisis (16%)</td></tr>
+        <tr><td>1–10%</td><td>Exantema, hipofosfatemia, diarrea/náuseas, alteración TTPa/TP (tiempo de tromboplastina parcial activada / tiempo de protrombina), aumento ALT/AST (transaminasas hepáticas), flebitis local, cefalea</td></tr>
+        <tr><td>Post-comercialización</td><td>Pustulosis exantemática, ICD, agranulocitosis/leucopenia, hepatitis colestásica, DRESS/anafilaxia, cuadro neurológico completo (ver NIC), nefritis intersticial, neumonitis eosinofílica</td></tr>
+      </table>
+    </div>
+
+    <h3>Contraindicación y precauciones</h3>
+    <ul>
+      <li><strong>Contraindicado</strong> si hipersensibilidad a cefepime, otras cefalosporinas, penicilinas u otros β-lactámicos.</li>
+      <li>RIN (relación internacional normalizada) elevado en desnutridos, tratamiento prolongado o hepato/nefropatía.</li>
+      <li>Riesgo de sobreinfección fúngica/bacteriana con uso prolongado.</li>
+      <li>Precaución en antecedente de convulsiones.</li>
+      <li><strong>Adultos ≥70 años con insuficiencia renal y dosis no ajustada: riesgo de encefalopatía, mioclonías y convulsiones fatales.</strong></li>
+    </ul>
+
+    <h3>Interacciones relevantes</h3>
+    <ul>
+      <li><strong>Aminoglucósidos:</strong> riesgo aumentado de nefrotoxicidad; monitorizar.</li>
+      <li><strong>Antagonistas de vitamina K:</strong> cefepime puede potenciar el efecto anticoagulante; monitorizar RIN.</li>
+      <li><strong>Probenecid:</strong> puede aumentar concentraciones séricas de cefepime.</li>
+      <li><strong>Vacunas vivas atenuadas, BCG intravesical:</strong> evitar durante el tratamiento antibiótico sistémico.</li>
+    </ul>
+  </section>
+
+  <section id="neurotox">
+    <h2><span class="num">06</span> Neurotoxicidad — foco PROA</h2>
+    <p class="lede">Principal efecto adverso limitante de cefepime. Subdiagnosticada en críticos, donde se confunde con delirium séptico. Mayoría de los casos reversibles con reconocimiento precoz.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h4>Incidencia</h4>
+        <ul>
+          <li>Población general: 2–6% (6,07% meta-análisis Hardi)</li>
+          <li>Unidad de terapia intensiva (UTI): hasta 20,4%</li>
+          <li>33,1% de neurotoxicidad por β-lactámicos es por cefepime (farmacovigilancia francesa)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Clínica y electroencefalograma (EEG)</h4>
+        <ul>
+          <li>Inicio: día 2–5 (mediana 2–4)</li>
+          <li>Confusión aguda 41% · ↓conciencia 26% · mioclonías 10% · convulsiones 7%</li>
+          <li>EEG: descargas periódicas generalizadas o enlentecimiento difuso</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Factores de riesgo — meta-análisis Hardi et al. 2025 (23 estudios, 394 casos, 5.499 controles)</h3>
+    <div class="tblwrap">
+      <table>
+        <tr><th>Factor</th><th>OR (IC 95%)</th><th>Fuerza</th></tr>
+        <tr><td class="hi">eGFR &lt;30 mL/min/1,73 m² (tasa de filtrado glomerular estimada)</td><td class="hi">10,06 (5,05–20,03)</td><td>Muy alta</td></tr>
+        <tr><td>Diálisis peritoneal</td><td><strong>6,40</strong> (1,12–36,49)</td><td>Alta</td></tr>
+        <tr><td>Hemodiálisis</td><td><strong>6,08</strong> (2,00–18,50)</td><td>Alta</td></tr>
+        <tr><td class="mid">eGFR 30–60 mL/min/1,73 m²</td><td class="mid">3,96 (1,99–7,86)</td><td>Moderada-alta</td></tr>
+        <tr><td class="mid">Insuficiencia renal aguda (IRA)</td><td class="mid">4,68 (1,94–11,26)</td><td>Moderada-alta</td></tr>
+        <tr><td>Dosis inapropiada (eGFR / criterios FDA)</td><td><strong>3,29</strong> (1,64–6,61)</td><td>Moderada</td></tr>
+        <tr><td>Anomalías del sistema nervioso central (SNC) previas</td><td><strong>2,57</strong> (1,17–5,65)</td><td>Moderada</td></tr>
+        <tr><td>Diabetes mellitus</td><td>1,76 (1,27–2,44)</td><td>Baja-moderada</td></tr>
+        <tr><td>Hipertensión arterial</td><td>1,63 (1,18–2,25)</td><td>Baja-moderada</td></tr>
+        <tr><td>Enfermedad pulmonar crónica</td><td>1,57 (1,04–2,37)</td><td>Baja-moderada</td></tr>
+        <tr><td>Edad (dif. media +3,79 años)</td><td>—</td><td>Significativa</td></tr>
+        <tr><td>Menor peso corporal (dif. media −4,62 kg)</td><td>—</td><td>Significativa</td></tr>
+        <tr><td>Menor albúmina (dif. media −0,61 g/dL)</td><td>—</td><td>Significativa</td></tr>
+      </table>
+    </div>
+    <p class="muted">La edad entró al meta-análisis como variable continua: en promedio +3,79 años en quienes desarrollaron neurotoxicidad, sin un punto de corte categórico propio. Se adopta ≥70 años como definición práctica de edad avanzada para este documento. El principal factor modificable continúa siendo el ajuste correcto de la dosis según función renal. Mortalidad en NIC: 29,0% vs. 10,3% en controles (OR 3,47).</p>
+
+    <div class="callout danger loud">
+      <b>⚠ La combinación más peligrosa</b>
+      <strong>Adultos ≥70 años con insuficiencia renal y dosis no ajustada: máximo riesgo de encefalopatía, mioclonías y convulsiones fatales.</strong> Esta asociación de factores por sí sola debe motivar un ajuste estricto de la dosis o considerar una alternativa (ver también Criterios prácticos de elegibilidad).
+    </div>
+
+    <h3>Conducta ante sospecha</h3>
+    <ol class="steps">
+      <li>Descartar otras causas: sepsis/shock, hipoxemia, trastorno metabólico, ACV (accidente cerebrovascular), otros fármacos.</li>
+      <li>Suspender cefepime — es la medida más importante.</li>
+      <li>Reevaluar función renal; ajustar o rotar el antibiótico.</li>
+      <li>Solicitar EEG si está disponible (descartar status no convulsivo).</li>
+      <li>Considerar hemodiálisis en casos graves para acelerar la eliminación.</li>
+    </ol>
+
+    <div class="callout">
+      <b>TDM (monitoreo de niveles séricos) y umbrales</b>
+      Intermitente: C<sub>trough</sub> objetivo &lt;20 mg/L (umbral de toxicidad descrito). Continua: C<sub>ss</sub> 63,2–63,85 mg/L propuesto como umbral, con menor capacidad predictiva que en infusión intermitente.
+    </div>
+  </section>
+
+
+  <section id="criterios">
+    <h2><span class="num">07</span> Criterios prácticos de elegibilidad</h2>
+
+    <h3>Criterios principales para elegir cefepime</h3>
+    <div class="tblwrap">
+      <table>
+        <tr><th>Criterio</th><th>Recomendación</th></tr>
+        <tr><td>ClCr &gt;60 mL/min</td><td>Candidato ideal para dosis habituales</td></tr>
+        <tr><td>Sin antecedente neurológico relevante</td><td>Sin epilepsia activa, ACV reciente, lesión estructural del SNC, encefalopatía previa o convulsiones</td></tr>
+        <tr><td>Edad &lt;70 años</td><td>En ≥70 años, mayor vigilancia si hay deterioro renal</td></tr>
+        <tr><td>Sin desnutrición severa / hipoalbuminemia marcada</td><td>Bajo peso e hipoalbuminemia ↑ riesgo de neurotoxicidad</td></tr>
+        <tr><td>Baja probabilidad de BLEE/carbapenemasa</td><td>Fundamental para evitar subtratamiento</td></tr>
+        <tr><td>Germen sensible / AmpC / Pseudomonas sensible</td><td>Ideal en <em>E. cloacae</em>, <em>K. aerogenes</em>, <em>C. freundii</em> o Pseudomonas sensible</td></tr>
+        <tr><td>Posibilidad de reevaluación a 48–72h</td><td>Ajustar según cultivos, CIM, foco y evolución</td></tr>
+      </table>
+    </div>
+
+    <h3>Evitar cefepime, o usar sólo con validación PROA</h3>
+    <div class="tblwrap">
+      <table>
+        <tr><th>Situación</th><th>Conducta</th></tr>
+        <tr><td class="hi">Adulto mayor (≥70 años) + insuficiencia renal + dosis no ajustada</td><td>La combinación de mayor riesgo de neurotoxicidad grave (encefalopatía, mioclonías, convulsiones fatales); ajustar estrictamente o evitar</td></tr>
+        <tr><td class="hi">ClCr &lt;30 mL/min persistente</td><td>Evitar si hay alternativas; si se usa, ajustar estrictamente</td></tr>
+        <tr><td class="hi">Hemodiálisis / diálisis peritoneal</td><td>Alto riesgo de acumulación; sólo con indicación clara y dosis ajustada</td></tr>
+        <tr><td>Encefalopatía activa sin causa clara</td><td>Evitar si existen alternativas</td></tr>
+        <tr><td>Convulsiones activas o status reciente</td><td>Preferir alternativa</td></tr>
+        <tr><td class="hi">BLEE confirmado</td><td>Preferir carbapenémico</td></tr>
+        <tr><td class="hi">Carbapenemasa confirmada o sospechada</td><td>No usar cefepime como tratamiento principal; considerar ceftazidima-avibactam o aztreonam según tipo</td></tr>
+        <tr><td class="hi">Shock séptico con alta sospecha de BLEE/carbapenemasa</td><td>Preferir meropenem inicial</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="poblaciones">
+    <h2><span class="num">08</span> Poblaciones especiales y seguimiento</h2>
+    <div class="grid2">
+      <div class="card">
+        <h4>Embarazo / lactancia</h4>
+        <p class="small">Atraviesa la placenta; sin aumento de malformaciones mayores descrito. Puede usarse en pielonefritis del embarazo. Se excreta en leche materna en baja concentración; vigilar diarrea/candidiasis del lactante.</p>
+      </div>
+      <div class="card">
+        <h4>Hepática / obesidad / adulto mayor (≥70 años)</h4>
+        <p class="small">Sin ajuste por insuficiencia hepática (Child-Pugh A–C). En índice de masa corporal (IMC) &gt;40 kg/m² o infecciones graves, preferir infusión extendida. Adulto mayor (≥70 años): dosificación estándar con especial atención al ajuste renal.</p>
+        <p class="small"><strong>⚠ Obesidad (IMC ≥30): calcular el ClCr con peso ajustado, no con peso real</strong> — el peso real sobreestima el ClCr por Cockcroft-Gault y puede llevar a no ajustar la dosis lo suficiente.</p>
+      </div>
+    </div>
+    <h3>Seguimiento</h3>
+    <ul>
+      <li>Función renal (creatinina/clearance) antes de iniciar y en forma seriada.</li>
+      <li>Signos/síntomas de anafilaxia, especialmente con la primera dosis.</li>
+      <li>Estado neurológico diario, en particular desde el día 2 de tratamiento.</li>
+    </ul>
+  </section>
+
+</div>
+</div>
+
+<div class="section" id="sec-algoritmos">
+  <div class="alg-tabs">
+    <div class="alg-tabs-inner">
+      <button class="tab-btn active" onclick="show(0)">1 · ¿Cuándo usar cefepime?</button>
+      <button class="tab-btn" onclick="show(1)">2 · Dosificación</button>
+      <button class="tab-btn" onclick="show(2)">3 · Sospecha de neurotoxicidad</button>
+    </div>
+  </div>
+  <div class="wrap">
+      <div class="panel active" id="p0">
+    <!-- ALGORITMO 1 -->
+    <div class="algo">
+      <div class="algo-head">
+        <span class="tag">Algoritmo 1</span>
+        <h3>¿Cuándo usar cefepime?</h3>
+      </div>
+      <div class="flow">
+        <div class="fnode start">Paciente con infección por bacilos Gram negativos sospechada o confirmada</div>
+        <div class="fconnector"></div>
+        <div class="fnode question">¿Alta sospecha o confirmación de BLEE / carbapenemasa?
+          <span class="helper">colonización previa · ATB de amplio espectro reciente · epidemiología local · shock séptico de foco desconocido</span>
+        </div>
+        <div class="fconnector"></div>
+        <div class="fbranches">
+          <div class="fbranch">
+            <span class="fbranch-label">SÍ</span>
+            <div class="fbranches">
+              <div class="fbranch">
+                <span class="fbranch-label">BLEE</span>
+                <div class="fnode bad">Preferir carbapenémico</div>
+              </div>
+              <div class="fbranch">
+                <span class="fbranch-label">Carbapenemasa</span>
+                <div class="fnode bad">Ceftazidima-avibactam ± aztreonam (KPC/OXA-48) o aztreonam-avibactam (NDM/VIM/IMP)</div>
+              </div>
+            </div>
+            <span class="fend">fin del algoritmo · validar con microbiología/PROA</span>
+          </div>
+          <div class="fbranch">
+            <span class="fbranch-label">NO</span>
+            <div class="fnode question">¿Germen sensible a cefepime?
+              <span class="helper">Pseudomonas sensible · AmpC inducible · Enterobacterales sensibles</span>
+            </div>
+            <div class="fconnector"></div>
+            <div class="fbranches">
+              <div class="fbranch">
+                <span class="fbranch-label">NO / dudoso</span>
+                <div class="fnode neutral">Discutir con PROA<span class="helper">terapia empírica según guía local hasta cultivos/antibiograma</span></div>
+              </div>
+              <div class="fbranch">
+                <span class="fbranch-label">SÍ</span>
+                <div class="fnode neutral">Evaluar: función renal (ClCr) · edad · riesgo de neurotoxicidad · gravedad clínica</div>
+                <div class="fconnector"></div>
+                <div class="fnode good">Indicar cefepime<span class="helper">ver <a href="javascript:void(0)" class="algo-link" onclick="goToAlgoPanel(1)">Algoritmo 2 · Dosificación</a></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="algo-warnbox">
+        <p>Cefepime no es una buena estrategia de ahorro de carbapenémicos en:</p>
+        <div class="xgrid">
+          <div class="xitem">BLEE confirmada o alta sospecha clínica/epidemiológica</div>
+          <div class="xitem">Carbapenemasa confirmada o sospechada</div>
+          <div class="xitem">Shock séptico con alta probabilidad de BLEE/carbapenemasa</div>
+          <div class="xitem">Fracaso clínico previo con cefepime</div>
+        </div>
+      </div>
+    </div>
+      </div>
+      <div class="panel" id="p1">
+    <!-- ALGORITMO 2 -->
+    <div class="algo">
+      <div class="algo-head">
+        <span class="tag">Algoritmo 2</span>
+        <h3>Dosificación</h3>
+      </div>
+      <div class="flow">
+        <div class="fnode start">Indicación de cefepime confirmada</div>
+        <div class="fconnector"></div>
+        <div class="fnode neutral">Elegir dosis de base según gravedad/foco
+          <span class="helper">Leve-moderada: 1 g c/12h · Moderada: 2 g c/12h · Grave: 2 g c/8h</span>
+        </div>
+        <div class="fconnector"></div>
+        <div class="fnode question">
+          Calcular ClCr (Cockcroft-Gault)
+          <div class="clcr-form">
+            <input type="number" id="clcrEdad" placeholder="Edad (años)" min="0">
+            <input type="number" id="clcrPeso" placeholder="Peso (kg)" min="0">
+            <input type="number" id="clcrCrea" placeholder="Creatinina (mg/dL)" step="0.1" min="0">
+            <select id="clcrSexo">
+              <option value="M">Masculino</option>
+              <option value="F">Femenino</option>
+            </select>
+            <button type="button" onclick="calcClCr()">Calcular</button>
+          </div>
+          <div id="clcrResultado" class="clcr-result"></div>
+          <div class="clcr-warn">⚠ Obesidad (IMC ≥30): usar <strong>peso ajustado</strong> (no el peso real) en este cálculo — peso ideal + 0,4 × (peso real − peso ideal). El peso real sobreestima el ClCr y puede llevar a no ajustar la dosis lo suficiente.</div>
+        </div>
+        <div class="fconnector"></div>
+        <div class="algo-dosegrid">
+          <div class="dosecell purple"><b>Riñón hiperfiltrante</b>(aclaramiento renal aumentado, ARC) — ClCr ≥130 mL/min: 2 g c/8h, infusión extendida 3h + TDM si disponible.<br><span class="small">Se diagnostica con clearance <strong>medido en orina de 8–24 hs</strong>, no por Cockcroft-Gault.</span></div>
+          <div class="dosecell ok"><b>ClCr &gt;60</b>Dosis de base sin ajuste</div>
+          <div class="dosecell ok"><b>ClCr 30–60</b>Reducir frecuencia (2 g c/8h → c/12h)</div>
+          <div class="dosecell mid"><b>ClCr 11–29</b>1 g c/12h o 2 g c/24h</div>
+          <div class="dosecell hi"><b>ClCr &lt;11</b>1 g c/24h</div>
+          <div class="dosecell hi"><b>Hemodiálisis</b>1 g c/24h post-hemodiálisis</div>
+          <div class="dosecell neutral"><b>CRRT / PIRRT</b>2 g c/8–12h según efluente/gravedad</div>
+        </div>
+      </div>
+      <div class="algo-note">Vigilancia obligatoria en todos los casos: reevaluar función renal a diario, ajustar dosis ante cambios, vigilar signos neurológicos desde el día 2, y considerar infusión extendida (3–4 h) en críticos, Pseudomonas, AmpC o CIM elevada.<br><span class="small">CRRT: terapia de reemplazo renal continua. PIRRT: terapia de reemplazo renal prolongada intermitente.</span></div>
+    </div>
+      </div>
+      <div class="panel" id="p2">
+    <!-- ALGORITMO 3 -->
+    <div class="algo">
+      <div class="algo-head">
+        <span class="tag">Algoritmo 3</span>
+        <h3>Sospecha de neurotoxicidad</h3>
+      </div>
+      <div class="flow">
+        <div class="fnode start">Alteración neurológica nueva en paciente con cefepime<span class="helper">habitualmente día 2–5</span></div>
+        <div class="fconnector"></div>
+        <div class="fnode neutral">Descartar causas alternativas: sepsis/delirium, hipoxemia, alteración metabólica (sodio, glucemia), ACV, otros fármacos sedantes/neurotóxicos</div>
+        <div class="fconnector"></div>
+        <div class="fnode question">¿Persiste sospecha clínica de neurotoxicidad por cefepime?</div>
+        <div class="fconnector"></div>
+        <div class="fbranches">
+          <div class="fbranch">
+            <span class="fbranch-label">NO</span>
+            <div class="fnode good">Continuar cefepime<span class="helper">buscar y tratar la causa alternativa</span></div>
+            <span class="fend">fin del algoritmo</span>
+          </div>
+          <div class="fbranch">
+            <span class="fbranch-label">SÍ</span>
+            <div class="fnode bad">Suspender cefepime</div>
+            <div class="fconnector"></div>
+            <div class="fnode neutral">Reevaluar función renal · Solicitar EEG si disponible (descartar status no convulsivo) · Rotar antibiótico alternativo</div>
+            <div class="fconnector"></div>
+            <div class="fnode question">¿Compromiso neurológico severo (coma, status) o insuficiencia renal grave?</div>
+            <div class="fconnector"></div>
+            <div class="fbranches">
+              <div class="fbranch">
+                <span class="fbranch-label">NO</span>
+                <div class="fnode neutral">Soporte y monitorización<span class="helper">mejoría esperable en 2–3 días</span></div>
+              </div>
+              <div class="fbranch">
+                <span class="fbranch-label">SÍ</span>
+                <div class="fnode neutral">Considerar hemodiálisis<span class="helper">acelera el aclaramiento</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="algo-note">La neurotoxicidad por cefepime es dosis/concentración-dependiente y en su mayoría reversible si se reconoce y suspende precozmente. El principal factor de riesgo —y el más modificable— es la falta de ajuste de dosis según función renal.</div>
+    </div>
+      </div>
+  </div>
+</div>
+
+  <div class="wrap">
+  <footer id="biblio">
+    <h2 style="font-size:18px; color:var(--ink);">Bibliografía</h2>
+    <ol>
+      <li>Hardi H, Louisa M, Widyahening IS, et al. Unveiling predisposing factors for cefepime-induced neurotoxicity: a systematic review and meta-analysis. Br J Clin Pharmacol. 2025;91(8):2192-2204.</li>
+      <li>UpToDate. Cefepime: Drug Information. UpToDate, Inc.; 2026.</li>
+      <li>Maan G, Keitoku K, Kimura N, Sawada H, Pham A, Yeo J, Hagiya H, Nishimura Y. Cefepime-induced neurotoxicity: systematic review. J Antimicrob Chemother. 2022;77(11):2908-2921.</li>
+      <li>Payne LE, Gagnon DJ, Riker RR, et al. Cefepime-induced neurotoxicity: a systematic review. Crit Care. 2017;21(1):276.</li>
+      <li>Lee JD, Heintz BH, Mosher HJ, Livorsi DJ, Egge JA, Lund BC. Risk of Acute Kidney Injury and Clostridioides difficile Infection With Piperacillin/Tazobactam, Cefepime, and Meropenem With or Without Vancomycin. Clin Infect Dis. 2021;73(7):e1579-e1586.</li>
+      <li>IDSA Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections.</li>
+      <li>EUCAST Clinical Breakpoint Tables.</li>
+      <li>CLSI. Performance Standards for Antimicrobial Susceptibility Testing.</li>
+      <li>Guilhaumou R, Benaboud S, Bennis Y, et al. Optimization of the treatment with beta-lactam antibiotics in critically ill patients. Crit Care. 2019;23(1):104.</li>
+      <li>Tumbarello M, Spanu T, Di Bidino R, et al. Identifying patients harboring extended-spectrum-β-lactamase-producing Enterobacteriaceae on hospital admission: derivation and validation of a scoring system. Antimicrob Agents Chemother. 2011;55(7):3485-3490.</li>
+    </ol>
+  </footer>
+  <div class="footer-inst">Documento de uso institucional · Clínica Zabala · PROA | Infectología · Validar con infectología y farmacia clínica local · Versión diciembre 2026<br>© Clínica Zabala — Documento controlado por PROA/Infectología. Toda modificación fuera de este canal no está autorizada y no representa la versión institucional vigente.</div>
+  </div>
+
+<script>
+  const links = document.querySelectorAll('nav.jump a');
+  const jumpSections = Array.from(links).map(a => document.querySelector(a.getAttribute('href')));
+  function onScroll(){
+    let idx = 0;
+    const y = window.scrollY + 90;
+    jumpSections.forEach((s,i)=>{ if(s && s.offsetTop <= y) idx = i; });
+    links.forEach((l,i)=> l.classList.toggle('active', i===idx));
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // ── iOS Safari fix: usar style.display directo en lugar de classList ──
+  function showSection(id, el) {
+    document.querySelectorAll('.section').forEach(function(s) {
+      s.style.display = 'none';
+      s.classList.remove('active');
+    });
+    document.querySelectorAll('.main-tab').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    var sec = document.getElementById('sec-' + id);
+    if (sec) { sec.style.display = 'block'; sec.classList.add('active'); }
+    if (el) el.classList.add('active');
+    if (id === 'algoritmos') showPanel(currentPanel);
+    window.scrollTo({top: 0, behavior: 'instant'});
+  }
+
+  var currentPanel = 0;
+  function showPanel(i) {
+    currentPanel = i;
+    document.querySelectorAll('.panel').forEach(function(p, idx) {
+      if (idx === i) { p.style.display = 'block'; p.classList.add('active'); }
+      else           { p.style.display = 'none';  p.classList.remove('active'); }
+    });
+    document.querySelectorAll('.tab-btn').forEach(function(b, idx) {
+      if (idx === i) b.classList.add('active');
+      else           b.classList.remove('active');
+    });
+  }
+  function show(i) { showPanel(i); }
+
+  function calcClCr() {
+    var edad = parseFloat(document.getElementById('clcrEdad').value);
+    var peso = parseFloat(document.getElementById('clcrPeso').value);
+    var crea = parseFloat(document.getElementById('clcrCrea').value);
+    var sexo = document.getElementById('clcrSexo').value;
+    var resultEl = document.getElementById('clcrResultado');
+
+    document.querySelectorAll('.algo-dosegrid .dosecell').forEach(function(c) {
+      c.classList.remove('dosecell-match');
+    });
+
+    if (!edad || !peso || !crea || edad <= 0 || peso <= 0 || crea <= 0) {
+      resultEl.innerHTML = '<span style="color:var(--red); font-weight:600;">Completá edad, peso y creatinina.</span>';
+      return;
+    }
+
+    var clcr = ((140 - edad) * peso) / (72 * crea);
+    if (sexo === 'F') clcr *= 0.85;
+    clcr = Math.round(clcr);
+
+    resultEl.innerHTML = 'ClCr estimado: ' + clcr + ' mL/min';
+    if (clcr >= 130) {
+      resultEl.innerHTML += '<br><span style="font-weight:400; font-size:12px; color:var(--ink-soft);">Valor alto por Cockcroft-Gault — no confirma riñón hiperfiltrante (ARC): eso requiere clearance medido en orina.</span>';
+    }
+
+    var cells = document.querySelectorAll('.algo-dosegrid .dosecell');
+    var idx;
+    if (clcr > 60) idx = 1;
+    else if (clcr >= 30) idx = 2;
+    else if (clcr >= 11) idx = 3;
+    else idx = 4;
+    if (cells[idx]) cells[idx].classList.add('dosecell-match');
+  }
+
+  function goToAlgoPanel(i) {
+    var btn = document.querySelector('.main-tab[onclick*="algoritmos"]');
+    showSection('algoritmos', btn);
+    showPanel(i);
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    function wireTab(btn, action) {
+      btn.addEventListener('touchstart', function(e) {
+        btn._touching = true;
+      }, {passive: true});
+      btn.addEventListener('touchend', function(e) {
+        if (btn._touching) {
+          btn._touching = false;
+          e.preventDefault();
+          action();
+        }
+      }, {passive: false});
+      btn.addEventListener('touchmove',   function() { btn._touching = false; }, {passive: true});
+      btn.addEventListener('touchcancel', function() { btn._touching = false; }, {passive: true});
+    }
+
+    document.querySelectorAll('.main-tab').forEach(function(btn) {
+      var match = btn.getAttribute('onclick').match(/showSection\('(\w+)'/);
+      if (match) {
+        var sectionId = match[1];
+        wireTab(btn, function() { showSection(sectionId, btn); });
+      }
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(function(btn, idx) {
+      (function(i) {
+        wireTab(btn, function() { showPanel(i); });
+      })(idx);
+    });
+
+    var secGuia = document.getElementById('sec-guia');
+    if (secGuia) secGuia.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
